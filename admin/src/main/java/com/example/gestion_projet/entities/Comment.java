@@ -1,78 +1,81 @@
 package com.example.gestion_projet.entities;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-@Entity
-public class Comment {
+import jakarta.persistence.*;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Entity
+    public class Comment {
 
-    @Column(columnDefinition = "TEXT")
-    private String contenu;
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
 
-    private LocalDateTime date;
+        @Column(columnDefinition = "TEXT")
+        private String contenu;  // contenu du commentaire
 
-    @ManyToOne
-    @JoinColumn(name = "auteur_id")
-    private User auteur;
+        private LocalDateTime date;
 
-    @ManyToOne
-    @JoinColumn(name = "task_id")
-    private Task task;
+        @ManyToOne
+        @JoinColumn(name = "auteur_id")
+        private User auteur;     // l'auteur du commentaire
 
-    public Comment() {
-        this.date = LocalDateTime.now();
+        @ManyToOne
+        @JoinColumn(name = "task_id")
+        private Task task;       // tâche associée au commentaire
+
+        // 🔹 Constructeurs
+        public Comment() {
+            this.date = LocalDateTime.now();
+        }
+
+        public Comment(String contenu, User auteur, Task task) {
+            this.contenu = contenu;
+            this.auteur = auteur;
+            this.task = task;
+            this.date = LocalDateTime.now();
+        }
+
+
+        // 🔹 Getters
+        public Long getId() {
+            return id;
+        }
+
+        public String getContenu() {
+            return contenu;
+        }
+
+        public LocalDateTime getDate() {
+            return date;
+        }
+
+        public User getAuteur() {
+            return auteur;
+        }
+
+        public Task getTask() {
+            return task;
+        }
+
+        // 🔹 Setters
+        public void setId(Long id) {
+            this.id = id;
+        }
+
+        public void setContenu(String contenu) {
+            this.contenu = contenu;
+        }
+
+        public void setDate(LocalDateTime date) {
+            this.date = date;
+        }
+
+        public void setAuteur(User auteur) {
+            this.auteur = auteur;
+        }
+
+        public void setTask(Task task) {
+            this.task = task;
+        }
     }
-
-    public Comment(String contenu, User auteur, Task task) {
-        this.contenu = contenu;
-        this.auteur = auteur;
-        this.task = task;
-        this.date = LocalDateTime.now();
-    }
-
-    // Getters
-    public Long getId() {
-        return id;
-    }
-
-    public String getContenu() {
-        return contenu;
-    }
-
-    public LocalDateTime getDate() {
-        return date;
-    }
-
-    public User getAuteur() {
-        return auteur;
-    }
-
-    public Task getTask() {
-        return task;
-    }
-
-    // Setters
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setContenu(String contenu) {
-        this.contenu = contenu;
-    }
-
-    public void setDate(LocalDateTime date) {
-        this.date = date;
-    }
-
-    public void setAuteur(User auteur) {
-        this.auteur = auteur;
-    }
-
-    public void setTask(Task task) {
-        this.task = task;
-    }
-}

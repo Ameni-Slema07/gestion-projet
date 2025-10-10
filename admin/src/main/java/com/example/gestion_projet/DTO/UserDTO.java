@@ -1,17 +1,23 @@
 package com.example.gestion_projet.DTO;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
-@NoArgsConstructor    // Génère le constructeur par défaut
-@AllArgsConstructor   // Génère le constructeur avec tous les champs
 public class UserDTO {
     private Long id;
     private String username;
     private String email;
     private String role;
+
+    // Constructeurs
+    public UserDTO() {}
+
+    public UserDTO(Long id, String username, String email, String role) {
+        this.id = id;
+        this.username = username;
+        this.email = email;
+        this.role = role;
+    }
 }

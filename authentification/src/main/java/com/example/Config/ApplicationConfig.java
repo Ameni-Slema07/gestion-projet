@@ -2,10 +2,8 @@ package com.example.Config;
 
 
 import lombok.RequiredArgsConstructor;
-import com.example.User.MemberRepo;
-import com.example.User.UserRepo;
-import com.example.User.User;
-import com.example.User.Member;
+import com.example.user.MemberRepo;
+import com.example.user.UserRepo;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;

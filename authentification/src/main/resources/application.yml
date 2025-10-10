@@ -55,6 +55,6 @@ logging:
   level:
     root: INFO
     org.springframework.web: DEBUG
-tZone: http://localhost:8761/eureka/
+
 
 

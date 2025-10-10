@@ -1,6 +1,5 @@
 package com.example.gestion_projet.Config;
 
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -17,9 +16,12 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // Désactive CSRF
-                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll()) // Permet toutes les requêtes
-                .cors(cors -> cors.configurationSource(corsConfigurationSource())); // Active CORS
+                .csrf(csrf -> csrf.disable()) // Désactive CSRF pour éviter les erreurs avec Angular
+                .cors(cors -> cors.configurationSource(corsConfigurationSource())) // Active CORS
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/**").permitAll() // Autorise toutes les routes API
+                        .anyRequest().authenticated() // Pourrait être utile si tu ajoutes une auth admin plus tard
+                );
 
         return http.build();
     }
@@ -27,12 +29,15 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("*")); // Autorise toutes les origines
+
+        // ⚠️ Ici, mets ton URL Angular exacte
+        configuration.setAllowedOriginPatterns(List.of("http://localhost:4200"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowCredentials(true); // utile si tu ajoutes une auth JWT ou cookies plus tard
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration); // Applique à toutes les URLs
+        source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 }

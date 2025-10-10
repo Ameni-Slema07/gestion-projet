@@ -3,49 +3,48 @@ package com.example.gestion_projet.controller;
 import com.example.gestion_projet.DTO.ProjetDTO;
 import com.example.gestion_projet.service.ProjetService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/admin/projets")
+@RequestMapping("/api/projets")
 public class ProjetController {
 
     @Autowired
     private ProjetService projetService;
 
-    // 🔹 Récupérer tous les projets
+    // 🔹 GET : Liste de tous les projets
     @GetMapping
-    public ResponseEntity<List<ProjetDTO>> getAllProjets() {
-        return ResponseEntity.ok(projetService.getAllProjets());
+    public List<ProjetDTO> getAllProjets() {
+        return projetService.getAllProjects();
     }
 
-    // 🔹 Récupérer un projet par ID
-    @GetMapping("/{projetId}")
-    public ResponseEntity<ProjetDTO> getProjetById(@PathVariable Long projetId) {
-        ProjetDTO projet = projetService.getProjetById(projetId);
-        return ResponseEntity.ok(projet);
+    @GetMapping("/{id}")
+    public ProjetDTO getProjetById(@PathVariable Long id) {
+        return projetService.getProjectById(id);
     }
 
-    // 🔹 Créer un nouveau projet
     @PostMapping
-    public ResponseEntity<ProjetDTO> createProjet(@RequestBody ProjetDTO projetDTO) {
-        ProjetDTO savedProjet = projetService.createProjet(projetDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedProjet);
-    }
-    // 🔹 Mettre à jour un projet
-    @PutMapping("/{projetId}")
-    public ResponseEntity<ProjetDTO> updateProjet(@PathVariable Long projetId, @RequestBody ProjetDTO projetDTO) {
-        ProjetDTO updatedProjet = projetService.updateProjet(projetId, projetDTO);
-        return ResponseEntity.ok(updatedProjet);
+    public ProjetDTO createProjet(@RequestBody ProjetDTO projetDTO) {
+        return projetService.createProject(projetDTO);
     }
 
-    // 🔹 Supprimer un projet
-    @DeleteMapping("/{projetId}")
-    public ResponseEntity<Void> deleteProjet(@PathVariable Long projetId) {
-        projetService.deleteProjet(projetId);
-        return ResponseEntity.noContent().build();
+    @PutMapping("/{id}")
+    public ProjetDTO updateProjet(@PathVariable Long id, @RequestBody ProjetDTO projetDTO) {
+        return projetService.updateProject(id, projetDTO);
+    }
+
+
+    // 🔹 DELETE : Supprimer un projet
+    @DeleteMapping("/{id}")
+    public void deleteProjet(@PathVariable Long id) {
+        projetService.deleteProject(id);
+    }
+
+    // 🔹 GET : Projets par member
+    @GetMapping("/member/{memberId}")
+    public List<ProjetDTO> getProjectsByMember(@PathVariable Long memberId) {
+        return projetService.getProjectsByMember(memberId);
     }
 }

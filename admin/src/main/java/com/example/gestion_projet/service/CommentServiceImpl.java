@@ -1,8 +1,10 @@
 package com.example.gestion_projet.service;
 
 import com.example.gestion_projet.entities.Comment;
+import com.example.gestion_projet.entities.Task;
 import com.example.gestion_projet.repository.CommentRepository;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
@@ -15,34 +17,35 @@ public class CommentServiceImpl implements CommentService {
     }
 
     @Override
+    public Comment addComment(Long taskId, Comment comment) {
+        Task task = new Task();
+        task.setId(taskId);
+        comment.setTask(task);
+        return commentRepository.save(comment);
+    }
+
+    @Override
     public Comment createComment(Comment comment) {
         return commentRepository.save(comment);
     }
 
     @Override
     public Comment updateComment(Long id, Comment comment) {
-        return commentRepository.findById(id)
-                .map(existing -> {
-                    existing.setContenu(comment.getContenu());
-                    existing.setAuteur(comment.getAuteur());
-                    existing.setTask(comment.getTask());
-                    return commentRepository.save(existing);
-                })
-                .orElseThrow(() -> new RuntimeException("Comment not found with id " + id));
+        Comment existingComment = commentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Comment not found"));
+        existingComment.setContenu(comment.getContenu());
+        // mettre à jour d'autres champs si nécessaire
+        return commentRepository.save(existingComment);
     }
 
     @Override
     public void deleteComment(Long id) {
-        if (!commentRepository.existsById(id)) {
-            throw new RuntimeException("Comment not found with id " + id);
-        }
         commentRepository.deleteById(id);
     }
 
     @Override
     public Comment getCommentById(Long id) {
-        return commentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Comment not found with id " + id));
+        return commentRepository.findById(id).orElse(null);
     }
 
     @Override

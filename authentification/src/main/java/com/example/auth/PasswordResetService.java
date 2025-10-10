@@ -1,6 +1,6 @@
 package com.example.auth;
 
-import com.example.User.UserRepo;
+import com.example.user.UserRepo;
 import com.example.Config.JwtService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,7 +35,7 @@ public class PasswordResetService {
         String token = jwtService.generatePasswordResetToken(user);
 
         // Envoyer un email à l'utilisateur avec le lien de réinitialisation
-        String resetLink = "http://localhost:4200/#/authentication/locked?token=" + token;
+        String resetLink = "http://localhost:4200/api/auth/locked?token=" + token;
         emailService.sendEmail(email, "Password Reset Request", "Click the link to reset your password: " + resetLink);
 
         logger.info("Password reset link sent to email: {}", email);

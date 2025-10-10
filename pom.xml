@@ -26,8 +26,10 @@
 		<module>discovery</module>
         <module>Getway</module>
 		<module>Eureka</module>
-        <module>Manager</module>
-    </modules>
+        <module>user</module>
+		<module>membre</module>
+		<module>Manager</module>
+	</modules>
 
 	<properties>
 		<java.version>17</java.version>
@@ -71,6 +73,7 @@
 			<version>0.11.5</version>
 			<scope>runtime</scope>
 		</dependency>
+
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
 			<artifactId>jjwt-jackson</artifactId> <!-- pour la gestion JSON -->

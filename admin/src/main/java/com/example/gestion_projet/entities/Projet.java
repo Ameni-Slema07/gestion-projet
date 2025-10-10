@@ -2,15 +2,16 @@ package com.example.gestion_projet.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDate;
+
+import java.util.List;
+
 @Getter
 @Setter
 @Entity
-@Table(name = "projet")
-@Data // Génère getters, setters, toString, equals, hashCode
-@NoArgsConstructor // Génère le constructeur sans arguments
-@AllArgsConstructor // Génère le constructeur avec tous les arguments
-@Builder // Permet le pattern builder
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Projet {
 
     @Id
@@ -18,15 +19,21 @@ public class Projet {
     private Long id;
 
     private String nom;
-
     private String description;
-
-    private String statut; // Exemple : "En cours", "Terminé", "En attente"
-
     private String client;
-
     private String chefProjet;
+    private String dateDebut;
+    private String dateFin;
 
-    private LocalDate dateDebut;
-    private LocalDate dateFin;
+    // Relation ManyToMany avec User
+    @ManyToMany
+    @JoinTable(
+            name = "projet_members",
+            joinColumns = @JoinColumn(name = "projet_id"),
+            inverseJoinColumns = @JoinColumn(name = "member_id")
+    )
+    private List<User> members;
+
+
 }
+

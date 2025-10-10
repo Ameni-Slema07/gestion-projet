@@ -1,6 +1,5 @@
 package com.example.Config;
 
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,30 +13,20 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.logout.LogoutHandler;
 
-import static com.example.User.Permission.*;
-import static com.example.User.Role.*;
-import static org.springframework.http.HttpMethod.*;
+import static com.example.user.Role.*;
 import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
 
-/**
- * Configuration de la sécurité Spring Security.
- * - JWT (stateless, pas de session)
- * - Gestion des rôles : ADMIN, MANAGER, MEMBER
- * - Définition des accès par endpoints
- */
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
 @EnableMethodSecurity
 public class SecurityConfiguration {
 
-    // Endpoints accessibles sans authentification (public)
     private static final String[] WHITE_LIST_URL = {
             "/chat-socket/**",
             "/topic/**",
             "/app/**",
-
-            "/api/v1/auth/**",     // Login, Register
+            "/api/v1/auth/**",
             "/v2/api-docs",
             "/v3/api-docs",
             "/v3/api-docs/**",
@@ -57,52 +46,32 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                // Désactiver CSRF car API REST stateless
                 .csrf(AbstractHttpConfigurer::disable)
+                .authorizeHttpRequests(req -> req
+                        // Endpoints publics
+                        .requestMatchers(WHITE_LIST_URL).permitAll()
 
-                // Règles d'autorisation
-                .authorizeHttpRequests(req ->
-                        req.requestMatchers(WHITE_LIST_URL).permitAll()
+                        // ADMIN uniquement
+                        .requestMatchers("/api/v1/admin/**").hasRole(ADMIN.name())
 
-                                // Gestion pour ADMIN et MANAGER
-                                .requestMatchers("/api/v1/management/**").hasAnyRole(ADMIN.name(), MANAGER.name())
-                                .requestMatchers(GET, "/api/v1/management/**").hasAnyAuthority(ADMIN_READ.name(), MANAGER_READ.name())
-                                .requestMatchers(POST, "/api/v1/management/**").hasAnyAuthority(ADMIN_CREATE.name(), MANAGER_CREATE.name())
-                                .requestMatchers(PUT, "/api/v1/management/**").hasAnyAuthority(ADMIN_UPDATE.name(), MANAGER_UPDATE.name())
-                                .requestMatchers(DELETE, "/api/v1/management/**").hasAnyAuthority(ADMIN_DELETE.name(), MANAGER_DELETE.name())
+                        // MANAGER uniquement
+                        .requestMatchers("/api/v1/manager/**").hasRole(MANAGER.name())
 
-                                // Gestion pour MEMBER
-                                .requestMatchers("/api/v1/member/**").hasAnyRole(ADMIN.name(), MEMBER.name())
-                                .requestMatchers(GET, "/api/v1/member/**").hasAnyAuthority(ADMIN_READ.name(), MEMBER_READ.name())
-                                .requestMatchers(POST, "/api/v1/member/**").hasAnyAuthority(ADMIN_CREATE.name(), MEMBER_CREATE.name())
-                                .requestMatchers(PUT, "/api/v1/member/**").hasAnyAuthority(ADMIN_UPDATE.name(), MEMBER_UPDATE.name())
-                                .requestMatchers(DELETE, "/api/v1/member/**").hasAnyAuthority(ADMIN_DELETE.name(), MEMBER_DELETE.name())
+                        // MEMBER et ADMIN
+                        .requestMatchers("/api/v1/member/**").hasAnyRole(ADMIN.name(), "MEMBER")
 
-                                // Endpoints réservés ADMIN uniquement
-                                .requestMatchers("/api/v1/admin/**").hasRole(ADMIN.name())
-                                .requestMatchers(GET, "/api/v1/admin/**").hasAuthority(ADMIN_READ.name())
-                                .requestMatchers(POST, "/api/v1/admin/**").hasAuthority(ADMIN_CREATE.name())
-                                .requestMatchers(PUT, "/api/v1/admin/**").hasAuthority(ADMIN_UPDATE.name())
-                                .requestMatchers(DELETE, "/api/v1/admin/**").hasAuthority(ADMIN_DELETE.name())
-
-                                // Toute autre requête doit être authentifiée
-                                .anyRequest().authenticated()
+                        // Autres requêtes authentifiées
+                        .anyRequest().authenticated()
                 )
-
-                // Mode stateless (JWT)
                 .sessionManagement(session -> session.sessionCreationPolicy(STATELESS))
-
-                // Auth provider + JWT filter
                 .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-
-                // Configuration du logout
-                .logout(logout ->
-                        logout.logoutUrl("/api/v1/auth/logout")
-                                .addLogoutHandler(logoutHandler)
-                                .logoutSuccessHandler((request, response, authentication) ->
-                                        SecurityContextHolder.clearContext()
-                                )
+                .logout(logout -> logout
+                        .logoutUrl("/api/v1/auth/logout")
+                        .addLogoutHandler(logoutHandler)
+                        .logoutSuccessHandler((request, response, authentication) ->
+                                SecurityContextHolder.clearContext()
+                        )
                 );
 
         return http.build();

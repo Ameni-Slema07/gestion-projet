@@ -1,12 +1,13 @@
 package com.example.gestion_projet.service;
 
-import com.example.gestion_projet.DTO.UserDTO;
+import com.example.gestion_projet.entities.User;
+
 import java.util.List;
 
 public interface UserService {
-    UserDTO getUserById(Long id);
-    List<UserDTO> getAllUsers();
-    UserDTO createUser(UserDTO userDTO);
-    UserDTO updateUser(Long id, UserDTO userDTO);
+    List<User> getAllUsers();
+    User getUserById(Long id);
+    User createUser(User user);
+    User updateUser(Long id, User userDetails);
     void deleteUser(Long id);
 }

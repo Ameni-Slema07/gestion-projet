@@ -1,6 +1,6 @@
 package com.example.Config;
 
-import com.example.User.User;
+import com.example.user.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;

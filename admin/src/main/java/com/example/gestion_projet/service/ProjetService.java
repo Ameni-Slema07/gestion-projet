@@ -5,9 +5,16 @@ import com.example.gestion_projet.DTO.ProjetDTO;
 import java.util.List;
 
 public interface ProjetService {
-    ProjetDTO getProjetById(Long id);
-    List<ProjetDTO> getAllProjets();
-    ProjetDTO createProjet(ProjetDTO dto);
-    ProjetDTO updateProjet(Long id, ProjetDTO dto);
-    void deleteProjet(Long id);
+
+    List<ProjetDTO> getAllProjects();
+
+    ProjetDTO getProjectById(Long id);
+
+    ProjetDTO createProject(ProjetDTO projetDTO);
+
+    ProjetDTO updateProject(Long id, ProjetDTO projetDTO);
+
+    void deleteProject(Long id);
+
+    List<ProjetDTO> getProjectsByMember(Long memberId);
 }

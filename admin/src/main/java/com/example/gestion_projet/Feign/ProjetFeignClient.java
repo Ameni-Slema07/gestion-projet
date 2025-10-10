@@ -1,8 +1,8 @@
 package com.example.gestion_projet.Feign;
 
 
-import com.example.gestion_projet.DTO.UserDTO;
 import com.example.gestion_projet.DTO.ProjetDTO;
+import com.example.gestion_projet.DTO.UserDTO;
 import com.example.gestion_projet.DTO.TaskDTO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;

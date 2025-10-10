@@ -1,12 +1,13 @@
 package com.example.gestion_projet.service;
 
-import com.example.gestion_projet.DTO.TaskDTO;
+import com.example.gestion_projet.entities.Task;
+
 import java.util.List;
 
 public interface TaskService {
-    TaskDTO getTaskById(Long id);
-    List<TaskDTO> getAllTasks();
-    TaskDTO createTask(TaskDTO taskDTO);
-    TaskDTO updateTask(Long id, TaskDTO taskDTO);
+    Task createTask(Task task);
+    Task updateTask(Long id, Task taskDetails);
     void deleteTask(Long id);
+    Task getTaskById(Long id);
+    List<Task> getAllTasks();
 }

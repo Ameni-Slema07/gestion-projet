@@ -1,7 +1,7 @@
 package com.example.Controller;
 
 import lombok.RequiredArgsConstructor;
-import com.example.User.Member;
+import com.example.user.Member;
 import com.example.auth.AuthenticationService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;

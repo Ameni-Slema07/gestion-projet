@@ -1,6 +1,8 @@
 package com.example.gestion_projet.service;
 
 import com.example.gestion_projet.entities.Comment;
+
+
 import java.util.List;
 
 public interface CommentService {
@@ -10,4 +12,7 @@ public interface CommentService {
     Comment getCommentById(Long id);
     List<Comment> getCommentsByTaskId(Long taskId);
     List<Comment> getAllComments();
+
+    // ✅ Pour MemberController
+    Comment addComment(Long taskId, Comment comment);
 }

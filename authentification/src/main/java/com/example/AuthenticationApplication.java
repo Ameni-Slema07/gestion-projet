@@ -1,9 +1,6 @@
 package com.example;
 
 
-import com.example.auth.AuthenticationService;
-import com.example.auth.RegisterRequest;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -14,8 +11,6 @@ import org.springframework.web.filter.CorsFilter;
 
 import java.util.Arrays;
 import java.util.Collections;
-
-import static com.example.User.Role.ADMIN;
 
 
 //C’est le point d’entrée de ton application. Spring Boot va scanner les packages, charger les beans,

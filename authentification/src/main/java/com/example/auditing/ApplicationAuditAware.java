@@ -1,6 +1,6 @@
 package com.example.auditing;
 
-import com.example.User.User;
+import com.example.user.User;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;

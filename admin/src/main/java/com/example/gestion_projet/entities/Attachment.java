@@ -1,7 +1,6 @@
 package com.example.gestion_projet.entities;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 
 @Entity
 public class Attachment {
@@ -10,43 +9,59 @@ public class Attachment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nomFichier;
-    private String type; // exemple : "pdf", "png", "docx"
-    private String url;  // chemin ou URL d'accès
-    private LocalDateTime dateUpload;
+    private String fileName;
 
-    @ManyToOne
-    @JoinColumn(name = "task_id")
-    private Task task;
+    @Lob
+    private byte[] content;
 
-    @ManyToOne
-    @JoinColumn(name = "projet_id")
-    private Projet projet;
+    private Long taskId;
 
-    @PrePersist
-    public void prePersist() {
-        dateUpload = LocalDateTime.now();
+    private Long projetId;
+
+    // Constructeurs
+    public Attachment() {}
+
+    public Attachment(String fileName, byte[] content, Long taskId, Long projetId) {
+        this.fileName = fileName;
+        this.content = content;
+        this.taskId = taskId;
+        this.projetId = projetId;
     }
 
-    // Getters & Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    // Getters et Setters
+    public Long getId() {
+        return id;
+    }
 
-    public String getNomFichier() { return nomFichier; }
-    public void setNomFichier(String nomFichier) { this.nomFichier = nomFichier; }
+    public String getFileName() {
+        return fileName;
+    }
 
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
 
-    public String getUrl() { return url; }
-    public void setUrl(String url) { this.url = url; }
+    public byte[] getContent() {
+        return content;
+    }
 
-    public LocalDateTime getDateUpload() { return dateUpload; }
-    public void setDateUpload(LocalDateTime dateUpload) { this.dateUpload = dateUpload; }
+    public void setContent(byte[] content) {
+        this.content = content;
+    }
 
-    public Task getTask() { return task; }
-    public void setTask(Task task) { this.task = task; }
+    public Long getTaskId() {
+        return taskId;
+    }
 
-    public Projet getProjet() { return projet; }
-    public void setProjet(Projet projet) { this.projet = projet; }
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public Long getProjetId() {
+        return projetId;
+    }
+
+    public void setProjetId(Long projetId) {
+        this.projetId = projetId;
+    }
 }

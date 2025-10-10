@@ -1,15 +1,12 @@
 package com.example.gestion_projet.DTO;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import java.time.LocalDate;
+import lombok.*;
 
 @Getter
 @Setter
-@NoArgsConstructor    // Génère le constructeur par défaut
-@AllArgsConstructor   // Génère le constructeur avec tous les champs
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class ProjetDTO {
     private Long id;
     private String nom;
@@ -17,6 +14,6 @@ public class ProjetDTO {
     private String statut;
     private String client;
     private String chefProjet;
-    private LocalDate dateDebut;
-    private LocalDate dateFin;
+    private String dateDebut;
+    private String dateFin;
 }
