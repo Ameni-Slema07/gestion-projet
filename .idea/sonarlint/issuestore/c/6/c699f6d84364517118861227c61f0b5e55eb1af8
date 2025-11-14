@@ -1,6 +1,0 @@
-
-q
-java:S1192("ODefine a constant instead of duplicating this literal "Manager requis" 7 times.(Í·£ßûÿÿÿÿ8²æŒ¹Ÿ3
-{	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¶œíËÿÿÿÿÿ8¼æŒ¹Ÿ3
-o
-java:S6204`"RReplace this usage of 'Stream.collect(Collectors.toList())' with 'Stream.toList()'(ª™¨¹8Í·ÐÄ 3
