@@ -1,0 +1,6 @@
+
+v	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(Î§ÌÌ8çãÔÉ3
+v
+java:S1128"TRemove this unnecessary import: same package classes are always implicitly imported.(Ø‹şûÿÿÿÿ8±÷ØàŸ3
+v
+java:S1128"TRemove this unnecessary import: same package classes are always implicitly imported.(İñƒıÿÿÿÿ8²÷ØàŸ3

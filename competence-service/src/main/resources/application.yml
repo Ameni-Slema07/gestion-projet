@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: competence-service1
+
+  datasource:
+    # Connexion MySQL locale (XAMPP)
+    url: jdbc:mysql://host.docker.internal:3306/competence_service?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username:
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8089
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://admin:admin123@service-discovery:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    hostname: competence-service
+
+
+
+logging:
+  level:
+    org:
+      springframework:
+        security: INFO

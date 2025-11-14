@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    # Connexion MySQL locale (XAMPP)
+    url: jdbc:mysql://host.docker.internal:3306/auth_service?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username:
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8085
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://admin:admin123@service-discovery:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    hostname: auth-service
+
+jwt:
+  secret: 9faa95dfrgaddf55gg5s555qe55fq54rr9ezassaleehlaad4556777hhzaazaze
+
+logging:
+  level:
+    org:
+      springframework:
+        security: INFO
