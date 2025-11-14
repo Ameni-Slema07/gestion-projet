@@ -1,0 +1,21 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    wait-time-in-ms-when-sync-empty: 0
+
+logging:
+  level:
+    org.springframework.cloud.netflix.eureka: DEBUG
+
+  enable-self-preservation: false   # désactive le mode de "sécurité"
+  renewal-percent-threshold: 0.5    # seuil de confiance abaissé
+  eviction-interval-timer-in-ms: 60000  # vérifie les services toutes les 60s
