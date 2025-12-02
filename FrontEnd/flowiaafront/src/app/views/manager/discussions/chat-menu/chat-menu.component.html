@@ -1,0 +1,47 @@
+<div class="chat-menu">
+  
+  <div class="menu-header">
+    <h3>💬 Mes Discussions</h3>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement...</p>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- État vide -->
+  <div *ngIf="!loading && !error && chatRooms.length === 0" class="empty-state">
+    <span class="empty-icon">🔇</span>
+    <p>Aucune conversation disponible</p>
+    <small>Rejoignez une équipe pour commencer</small>
+  </div>
+
+  <!-- Liste des chat rooms -->
+  <div class="chat-list" *ngIf="!loading && chatRooms.length > 0">
+    <div 
+      *ngFor="let room of chatRooms; trackBy: trackChatRoom"
+      class="chat-item"
+      (click)="selectChatRoom(room)">
+      
+      <div class="chat-icon">💬</div>
+      
+      <div class="chat-info">
+        <!-- Affiche le NOM DU CHATROOM (Chat hh) -->
+        <div class="chat-name">{{ room.name }}</div>
+        <!-- Affiche le nom de l'équipe en dessous -->
+        <div class="chat-team">
+          {{ getTeamName(room) }} • {{ getMemberCount(room) }} membres
+        </div>
+      </div>
+      
+      <div class="chat-arrow">›</div>
+    </div>
+  </div>
+
+</div>

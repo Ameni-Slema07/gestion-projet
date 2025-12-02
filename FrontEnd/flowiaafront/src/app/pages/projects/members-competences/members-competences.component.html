@@ -1,0 +1,144 @@
+<div class="page">
+ 
+    <div class="header-section">
+    <h1 class="page-title">Gérer les competences </h1>
+    <p class="page-subtitle">Consultez tous les membres et gerer les competeces</p>
+
+  </div>
+  <!-- Filtres -->
+  <div class="filters">
+    <input type="text" [(ngModel)]="q" (ngModelChange)="onFiltersChange()" placeholder="Rechercher..." />
+
+    <div class="group">
+      <label>Domaine</label>
+      <select [(ngModel)]="selectedDomain" (ngModelChange)="onFiltersChange()">
+        <option value="">Tous</option>
+        <option *ngFor="let d of getUniqueDomains()" [value]="d">{{ d }}</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <label>Niveau</label>
+      <select [(ngModel)]="selectedLevel" (ngModelChange)="onFiltersChange()">
+        <option value="">Tous</option>
+        <option *ngFor="let l of getUniqueLevels()" [value]="l">{{ l }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="muted" *ngIf="loading">Chargement…</div>
+  <div class="alert" *ngIf="error">{{ error }}</div>
+
+  <!-- Grille utilisateurs -->
+  <div class="users-grid">
+    <div *ngFor="let u of filtered" class="user-card">
+      <div class="avatar-ring" [style.border-color]="getDomainColor((u.competences?.length ?? 0) > 0 ? u.competences[0].domain : '')">
+        <div class="avatar">
+          {{ (u.firsName?.[0] || '') + (u.lastName?.[0] || '') }}
+        </div>
+      </div>
+
+      <div class="info">
+        <h4 class="username">{{ u.userName }}</h4>
+        <p class="email">{{ u.email }}</p>
+        <p class="role">Membre</p>
+        <div class="tags">
+          <span *ngFor="let c of u.competences.slice(0,2)" class="tag" [style.background]="getDomainColor(c.domain)">
+            {{ c.domain }}
+          </span>
+          <span *ngIf="u.competences.length > 2" class="tag more">+{{ u.competences.length - 2 }}</span>
+        </div>
+      </div>
+
+      <button pButton type="button" class="btn-view" (click)="openDetails(u)" label="Voir"></button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !filtered.length" class="muted">Aucun membre</div>
+</div>
+
+<!-- DIALOG PRIME NG -->
+<p-dialog
+  [(visible)]="showDialog"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [blockScroll]="true"
+  [breakpoints]="{'960px':'90vw','640px':'96vw'}"
+  styleClass="dlg-lg hard-bg dialog-tight dialog-colored"
+  [header]="selectedUser ? selectedUser.userName : 'Détails du membre'"
+  (onHide)="closeDetails()">
+
+  <ng-container *ngIf="selectedUser">
+    <div class="dialog-head">
+      <div class="head-ring" [style.border-color]="getDomainColor(selectedUser.competences[0]?.domain || '')">
+        <div class="head-avatar">{{ (selectedUser.firsName?.[0] || '') + (selectedUser.lastName?.[0] || '') }}</div>
+      </div>
+      <div class="head-meta">
+        <div class="head-title">{{ selectedUser.userName }}</div>
+        <div class="head-sub">
+          <span class="chip chip-muted">{{ selectedUser.email }}</span>
+          <span class="chip chip-role">Membre</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-title">
+      <span class="dot" [style.background]="getDomainColor(selectedUser.competences[0]?.domain || '')"></span>
+      Compétences <span class="count">({{ selectedUser.competences.length }})</span>
+    </h3>
+
+    <div *ngIf="!selectedUser.competences.length" class="empty">Aucune compétence</div>
+
+    <div *ngFor="let c of selectedUser.competences" class="comp-item">
+      <div *ngIf="editingComp?.id !== c.id">
+        <div class="comp-name">{{ c.name }}</div>
+        <div class="comp-meta">
+          <span class="domain" [style.color]="getDomainColor(c.domain)">{{ c.domain }}</span>
+          <span class="badge level">{{ c.level || 'N/A' }}</span>
+          <span class="badge years">{{ c.yearsOfExperience }} an{{ c.yearsOfExperience > 1 ? 's' : '' }}</span>
+        </div>
+        <div class="comp-actions">
+          <button pButton type="button" label="Modifier" class="btn-edit" (click)="startEdit(c)"></button>
+          <button pButton type="button" label="Supprimer" class="btn-delete" (click)="deleteCompetence(c.id)"></button>
+        </div>
+      </div>
+
+      <div *ngIf="editingComp?.id === c.id" class="comp-edit">
+        <ng-container *ngIf="editingComp as ec">
+          <input [(ngModel)]="ec.name" placeholder="Nom" class="edit-input" />
+          <input [(ngModel)]="ec.domain" placeholder="Domaine" class="edit-input" />
+          <input [(ngModel)]="ec.level" placeholder="Niveau" class="edit-input" />
+          <input type="number" [(ngModel)]="ec.yearsOfExperience" min="0" placeholder="Années" class="edit-input" />
+          <div class="edit-actions">
+            <button pButton type="button" label="Sauvegarder" class="btn-save" (click)="saveEdit()"></button>
+            <button pButton type="button" label="Annuler" class="btn-cancel" (click)="cancelEdit()"></button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <h3 class="section-title alt"><span class="dot alt"></span>Ajouter une compétence</h3>
+
+    <div class="predefined">
+      <button *ngFor="let name of predefined" pButton type="button"
+              [outlined]="newComp.name !== name"
+              (click)="selectPredefined(name)">
+        {{ name }}
+      </button>
+    </div>
+
+    <div class="form-grid">
+      <input [(ngModel)]="newComp.name" placeholder="Nom" />
+      <input [(ngModel)]="newComp.domain" placeholder="Domaine" />
+      <input [(ngModel)]="newComp.level" placeholder="Niveau" />
+      <input type="number" [(ngModel)]="newComp.yearsOfExperience" min="0" placeholder="Années" />
+    </div>
+
+    <button pButton type="button" label="Ajouter" class="btn-add"
+            (click)="addCompetence()"
+            [disabled]="!newComp.name || !newComp.domain"></button>
+  </ng-container>
+</p-dialog>

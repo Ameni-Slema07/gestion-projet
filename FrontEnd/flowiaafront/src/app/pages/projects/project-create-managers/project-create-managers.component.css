@@ -1,0 +1,99 @@
+/* project-create-managers.component.css */
+/* Page */
+.page {
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding: 20px;
+  box-sizing: border-box;
+  color: #212529;
+  font-family: 'Inter', ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial;
+}
+
+/* Toolbar */
+.toolbar {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(28, 28, 40, 0.08);
+}
+.card-body { padding: 20px; }
+.muted { color: #6c757d; }
+
+/* Form inputs */
+.form-select,
+.form-control {
+  border: 1px solid #dee2e6;
+  background: #f8f9fa;
+  border-radius: 12px;
+  color: #212529;
+  padding: 12px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-select:focus,
+.form-control:focus {
+  outline: 0;
+  border-color: #6c5ce7;
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15);
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 600;
+  transition: transform 0.12s, filter 0.2s, background 0.2s, color 0.2s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: #fff;
+  border: 1px solid #5a4dd2;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost {
+  background: #fff;
+  color: #4a54a2;
+  border: 1px solid #ced4da;
+}
+.btn-ghost:hover { background: #e9ecef; }
+.btn-danger {
+  background: linear-gradient(135deg, #ff4d6d, #ff8c9e);
+  color: #fff;
+  border: 1px solid #e63946;
+}
+.btn-danger:hover { filter: brightness(1.1); }
+
+/* Layout helpers */
+.form { display: grid; gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.member-add { display: flex; gap: 12px; align-items: center; margin: 12px 0; }
+.w-100 { width: 100%; }
+.actions { display: flex; gap: 10px; margin-top: 6px; }
+
+.feedback { margin-top: 8px; font-weight: 600; }
+.feedback.ok { color: #2f9e44; }
+.feedback.ko { color: #e03131; }
+
+/* Table (non utilisé ici mais conservé pour cohérence palette) */
+.table {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(28, 28, 40, 0.08);
+}
+.table th {
+  font-weight: 600;
+  color: #343a40;
+  background-color: #f8f9fa;
+}
+.table td { vertical-align: middle; }
+.table-sm th, .table-sm td { padding: 8px 12px; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .member-add { flex-direction: column; align-items: stretch; }
+  .btn { width: 100%; }
+  .toolbar .card-body { padding: 16px; }
+}

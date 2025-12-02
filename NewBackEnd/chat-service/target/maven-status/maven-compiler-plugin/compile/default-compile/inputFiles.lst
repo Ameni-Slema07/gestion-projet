@@ -1,0 +1,17 @@
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\ChatServiceApplication.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\config\CorsConfig.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\config\WebSocketConfig.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\controller\ChatController.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\controller\MessageRestController.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\dto\ChatMessage.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\dto\MessageType.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\model\ChatMessage.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\model\ChatRoom.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\model\Message.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\model\MessageStatus.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\repository\ChatRoomRepository.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\repository\MessageRepository.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\service\ChatService.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\service\ChatServiceImpl.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\service\MessageService.java
+C:\Dernier-version-PFE\chat\NewBackEnd\chat-service\src\main\java\esprit\pfe\chatservice\service\MessageServiceImpl.java

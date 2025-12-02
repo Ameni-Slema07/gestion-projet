@@ -1,0 +1,10 @@
+.app-footer {
+  width: 100%;
+  height: 50px;
+  background-color: #af52a9;
+  color: white;
+  text-align: center;
+  line-height: 50px;
+  position: relative; /* reste en bas du contenu */
+  font-weight: 600;
+}

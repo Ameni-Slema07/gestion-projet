@@ -1,0 +1,87 @@
+/* ====== Global ====== */
+/* ⛔️ Supprime "display:flex" ici */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f1f1f1;
+}
+
+/* --- Page --- */
+/* ✅ La page gère le centrage et s'adapte en hauteur */
+.login-page {
+  min-height: 100dvh;               /* mieux que 100vh sur mobile */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vh, 48px) 16px;  /* garde des marges si petit écran */
+  background: linear-gradient(135deg, #6a11cb 0%, #ff0084 100%);
+}
+
+/* ====== Container ====== */
+.login-container {
+  box-sizing: border-box;
+  width: min(460px, 92vw);          /* largeur fluide mais bornée */
+  background: rgba(255, 255, 255, 0.12);
+  padding: 32px 24px;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ====== Header ====== */
+.login-header h2 { font-size: 26px; font-weight: 700; color: #fff; margin: 0 0 10px; }
+.login-header p  { font-size: 14px; color: #fff;  margin: 0 0 22px; }
+
+/* ====== Form ====== */
+.form-group { text-align: left; margin-bottom: 16px; display: flex; flex-direction: column; }
+.form-group label { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #fff; }
+
+.form-group input,
+.form-group select {                         /* ❗ aligne input et select */
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow .3s, border-color .3s, background .3s;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.form-group input::placeholder { color: #ffffff; opacity: 0.9; }
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #7b2ff7;
+  box-shadow: 0 0 8px rgba(123, 47, 247, 0.25);
+}
+
+/* ====== Button ====== */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+  border: 0; border-radius: 14px;
+  font-size: 15px; font-weight: 600; color: #fff; cursor: pointer;
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+.login-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(123, 47, 247, 0.35); }
+.login-btn:disabled { opacity: .7; cursor: not-allowed; }
+
+/* ====== Signup Text ====== */
+.signup-text { margin-top: 18px; font-size: 14px; color: #d0cece; }
+.signup-text a { color: #7b2ff7; font-weight: 600; text-decoration: none; }
+.signup-text a:hover { text-decoration: underline; }
+
+/* ====== Anim ====== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px);} to { opacity: 1; transform: translateY(0);} }
+
+/* ====== Petites hauteurs: autorise le scroll et décale le centre ====== */
+@media (max-height: 740px) {
+  .login-page { align-items: flex-start; }
+  .login-container { margin-top: 24px; margin-bottom: 24px; }
+}

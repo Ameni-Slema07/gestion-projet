@@ -1,0 +1,63 @@
+:host { display:block }
+.wrap{ padding:12px; font-family:system-ui,Segoe UI,Roboto; color:#1f2330 }
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6e3cff 0%, #c41d7f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 8px 0;
+}
+
+.page-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  margin: 0;
+}
+.legend-row{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; flex-wrap:wrap }
+.legend{ display:flex; gap:14px; align-items:center }
+.legend .b{ width:12px; height:12px; display:inline-block; border-radius:2px; margin-right:6px; vertical-align:middle }
+.b-todo{ background:#36a2eb } .b-ip{ background:#a78bfa } .b-done{ background:#10b981 } .b-block{ background:#f43f5e }
+
+.controls{ display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.controls button{ padding:4px 9px; border:1px solid #d8d8e3; background:#fff; border-radius:8px; cursor:pointer }
+.controls button.active{ background:#6e3cff; color:#fff; border-color:#6e3cff }
+.controls .sep{ width:1px; height:22px; background:#e7e7f2; margin:0 4px }
+
+.header-grid{ display:grid; grid-template-columns:260px 1fr; gap:8px; margin-bottom:6px }
+.left-col{ font-weight:600; color:#6b6b8f }
+.right-col .months, .right-col .weeks, .right-col .days{ display:grid; gap:2px }
+.month, .week, .day{ text-align:center; color:#6b6b8f; font-size:.86rem }
+
+.sections{ display:flex; flex-direction:column; gap:12px }
+.section{ display:grid; grid-template-columns:260px 1fr; gap:8px }
+.section.hidden{ display:none }
+
+.list{ background:#fff; border:1px solid rgba(110,60,255,.12); border-radius:12px; padding:8px }
+.project-title{ font-weight:700; color:#2d2d3d; padding:2px 0 6px }
+.task-row{ display:grid; grid-template-columns:30px 1fr 70px 70px 60px; gap:6px; padding:4px 0; border-top:1px dashed #eee }
+.c-title{ overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+
+.grid{ position:relative; background:#fff; border:1px solid rgba(110,60,255,.12); border-radius:12px; padding:6px; overflow:hidden;margin-top: 40px; }
+.grid-cols{ position:absolute; inset:0; display:grid; pointer-events:none;
+  background-image: repeating-linear-gradient(to right, rgba(110,60,255,.07) 0 1px, transparent 1px 26px) }
+
+.week-line{ position:absolute; top:0; bottom:0; width:2px; background:#e5e7eb }
+.weekend{ position:absolute; top:0; bottom:0; background:rgba(110,60,255,.06) }
+.today{ position:absolute; top:0; bottom:0; width:2px; background:#f43f5e; opacity:.85 }
+
+.bar{ position:absolute; height:22px; border-radius:8px; display:flex; align-items:center; gap:8px; padding:0 10px;
+  border:1px solid rgba(110,60,255,.12); background:linear-gradient(90deg,#fff,#fafaff) }
+.fill{ position:absolute; left:0; top:0; bottom:0; border-radius:8px 0 0 8px; background:rgba(110,60,255,.16); pointer-events:none }
+.label{ position:relative; font-size:.85rem; color:#2d2d3d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:320px }
+
+.st-todo{  border-left:6px solid #36a2eb }
+.st-ip{    border-left:6px solid #a78bfa }
+.st-done{  border-left:6px solid #10b981 }
+.st-block{ border-left:6px solid #f43f5e }
+
+.tooltip{ position:absolute; background:#111827; color:#fff; padding:8px 10px; border-radius:8px;
+  font-size:.85rem; pointer-events:none; transform:translateY(-28px); box-shadow:0 6px 18px rgba(0,0,0,.12) }
+
+.loading{ padding:12px } .error{ color:#c00; padding:12px }

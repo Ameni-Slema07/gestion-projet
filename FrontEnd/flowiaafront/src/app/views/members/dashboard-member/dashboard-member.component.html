@@ -1,0 +1,62 @@
+<div class="dashboard-member">
+
+
+
+    <main class="main-dashboard">
+
+      <!-- Barre de recherche et filtres -->
+      <div class="dashboard-controls">
+        <input type="text" placeholder="Rechercher une tâche..." [(ngModel)]="searchQuery">
+        <select [(ngModel)]="selectedFilter">
+          <option value="all">Tous</option>
+          <option value="À faire">À faire</option>
+          <option value="En cours">En cours</option>
+          <option value="En révision">En révision</option>
+          <option value="Terminé">Terminé</option>
+        </select>
+        <button class="btn-add-task" (click)="addNewTask()">➕ Nouvelle tâche</button>
+            <button class="btn-view-gantt" routerLink="/member-gantt">📊 Voir Gantt complet</button>
+
+      </div>
+
+
+
+      <!-- Kanban Board -->
+      <div class="kanban-board">
+        <div class="kanban-column" *ngFor="let column of columns" 
+             cdkDropList [cdkDropListData]="column.tasks" 
+             (cdkDropListDropped)="drop($event)">
+          <h3>{{ column.name }}</h3>
+
+          <div class="kanban-card" *ngFor="let task of filterTasks(column.tasks)" cdkDrag>
+            <div class="task-header">
+              <h4>{{ task.title }}</h4>
+              <span class="due-date">{{ task.dueDate | date:'shortDate' }}</span>
+            </div>
+            <p>{{ task.description }}</p>
+
+            <!-- Sous-tâches -->
+            <div class="sub-tasks">
+              <h5 *ngIf="task.subTasks.length">Sous-tâches :</h5>
+              <ul>
+                <li *ngFor="let sub of task.subTasks">
+                  <input type="checkbox" [(ngModel)]="sub.completed">
+                  {{ sub.title }}
+                </li>
+              </ul>
+
+              <!-- Formulaire ajouter sous-tâche -->
+              <div *ngIf="task.showSubTaskForm" class="subtask-form">
+                <input type="text" placeholder="Titre sous-tâche" [(ngModel)]="task.newSubTaskTitle">
+                <button (click)="addSubTask(task)">💾 Ajouter</button>
+                <button (click)="task.showSubTaskForm=false">❌ Annuler</button>
+              </div>
+              <button *ngIf="!task.showSubTaskForm" (click)="toggleSubTaskForm(task)">➕ Ajouter sous-tâche</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+

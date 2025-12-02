@@ -1,0 +1,263 @@
+<div class="page py-4">
+  <div class="header-section">
+    <h1 class="page-title">Gérer les équipes</h1>
+    <p class="page-subtitle">Créer des équipes avec les membres</p>
+  </div> 
+
+  <!-- Header Section -->
+  <div class="toolbar card shadow-sm mb-4">
+    <div class="card-body p-4">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-md-4">
+          <div class="d-flex align-items-center gap-3">
+            <label for="projectSelect" class="form-label mb-0 fw-semibold text-dark">
+              Sélectionner un projet
+            </label>
+            <select id="projectSelect" 
+                    [(ngModel)]="selectedProjectId" 
+                    (ngModelChange)="onSelectProject()"
+                    class="form-select">
+              <option [ngValue]="undefined" disabled>Sélectionnez un projet</option>
+              <option *ngFor="let p of projects" [ngValue]="asId(p.id)">{{ p.name }}</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="col-12 col-md-5">
+          <div class="team-create d-flex gap-3">
+            <input type="text" 
+                   [(ngModel)]="newTeamName" 
+                   placeholder="Nom de la nouvelle équipe" 
+                   class="form-control"/>
+            <button (click)="createTeam()" 
+                    [disabled]="!selectedProjectId || !newTeamName.trim()"
+                    class="btn btn-primary rounded-pill px-4">
+              <i class="fas fa-plus-circle me-2"></i>Créer équipe
+            </button>
+          </div>
+        </div>
+
+        <!-- Contrôles de synchronisation -->
+        <div class="col-12 col-md-3">
+          <div class="d-flex gap-2 align-items-center justify-content-end">
+            <button (click)="refreshData()" 
+                    class="btn btn-outline-primary btn-sm rounded-pill"
+                    title="Rafraîchir maintenant">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+            <button (click)="toggleAutoRefresh()" 
+                    [class.btn-success]="autoRefreshEnabled"
+                    [class.btn-outline-secondary]="!autoRefreshEnabled"
+                    class="btn btn-sm rounded-pill"
+                    [title]="autoRefreshEnabled ? 'Désactiver sync auto' : 'Activer sync auto'">
+              <i [class.fa-toggle-on]="autoRefreshEnabled" 
+                 [class.fa-toggle-off]="!autoRefreshEnabled" 
+                 class="fas me-1"></i>
+              Auto
+            </button>
+            <small class="text-muted">
+              <i class="fas fa-clock me-1"></i>{{ getTimeSinceRefresh() }}
+            </small>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Loading and Error States -->
+      <div class="mt-4" *ngIf="loading || error">
+        <p *ngIf="loading" class="text-muted fst-italic">
+          <i class="fas fa-spinner fa-spin me-2"></i>Chargement en cours...
+        </p>
+        <div *ngIf="error" class="alert alert-danger rounded-3 p-3" role="alert">
+          <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Teams Message -->
+  <div *ngIf="!loading && !teams.length && selectedProjectId" 
+       class="card shadow-sm text-center text-muted p-4 rounded-3">
+    <i class="fas fa-users fa-3x mb-3 opacity-50"></i>
+    <p class="mb-0">Aucune équipe pour ce projet. Créez une nouvelle équipe pour commencer.</p>
+  </div>
+
+  <!-- Teams Table -->
+  <div class="table-responsive" *ngIf="teams.length">
+    <table class="table table-hover rounded-3 overflow-hidden">
+      <thead class="bg-light">
+        <tr>
+          <th scope="col" class="p-3 text-dark fw-bold">Actions/Gestion</th>
+          <th scope="col" class="p-3 text-dark fw-bold">Équipe</th>
+          <th scope="col" class="p-3 text-dark fw-bold">Membres</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of teams; trackBy: trackTeam">
+          <td class="align-middle p-3">
+            <div class="d-flex flex-column gap-2">
+              <button class="btn btn-ghost btn-sm rounded-pill" 
+                      (click)="nn.hidden = !nn.hidden">
+                <i class="fas fa-edit me-1"></i>
+                {{ nn.hidden ? 'Renommer' : 'Annuler' }}
+              </button>
+
+              <button class="btn btn-danger btn-sm rounded-pill" 
+                      (click)="deleteTeam(t)"
+                      [disabled]="!canDeleteTeam(t)"
+                      [title]="canDeleteTeam(t) ? 'Supprimer l\'équipe' : 'Retirez d\'abord tous les membres'">
+                <i class="fas fa-trash-alt me-1"></i>Supprimer
+                <span *ngIf="!canDeleteTeam(t)" class="badge bg-warning ms-1">
+                  {{ t.memberIds.length || 0 }}
+                </span>
+              </button>
+
+
+              
+              <div class="input-group input-group-sm mt-2" #nn hidden>
+                <input type="text" 
+                       #renameInput 
+                       placeholder="Nouveau nom" 
+                       class="form-control rounded-start"/>
+                <button (click)="renameTeam(t, renameInput.value); nn.hidden = true; renameInput.value=''"
+                        class="btn btn-primary rounded-end">
+                  <i class="fas fa-check"></i> Valider
+                </button>
+              </div>
+            </div>
+          </td>
+          
+          <td class="align-middle p-3">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-users text-primary"></i>
+              <strong>{{ t.name }}</strong>
+              <span class="badge bg-secondary rounded-pill">
+                {{ t.memberIds.length || 0 }} membres
+              </span>
+              <span *ngIf="chatRoomExistsMap[asId(t.id)]" 
+                    class="badge bg-success rounded-pill">
+                <i class="fas fa-check-circle me-1"></i>Chat actif
+              </span>
+            </div>
+          </td>
+          
+          <td class="align-middle p-3">
+            <div class="d-flex flex-column gap-2">
+              <details class="teams-block">
+                <summary class="fw-semibold text-primary">
+                  <i class="fas fa-user-friends me-2"></i>Membres ({{ t.memberIds.length || 0 }})
+                </summary>
+                <div class="member-table-container">
+                  <table class="table table-sm mt-3 rounded-2 bg-white shadow-sm">
+                    <thead>
+                      <tr>
+                        <th scope="col" class="p-2 text-muted">Prénom</th>
+                        <th scope="col" class="p-2 text-muted">Nom</th>
+                        <th scope="col" class="p-2 text-muted">Email</th>
+                        <th scope="col" class="p-2 text-muted">Rôle</th>
+                        <th scope="col" class="p-2 text-muted">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let m of t.memberIds">
+                        <td>{{ getAccount(m)?.firsName || '-' }}</td>
+                        <td>{{ getAccount(m)?.lastName || '-' }}</td>
+                        <td>{{ getAccount(m)?.email || '-' }}</td>
+                        <td>
+                          <span class="badge bg-info">{{ getAccount(m)?.role || 'Membre' }}</span>
+                        </td>
+                        <td>
+                          <button (click)="removeMember(t, m)" 
+                                  class="btn btn-danger btn-sm rounded-pill">
+                            <i class="fas fa-user-minus me-1"></i>Retirer
+                          </button>
+                        </td>
+                      </tr>
+                      <tr *ngIf="!t.memberIds.length">
+                        <td colspan="5" class="empty p-2 text-center text-muted">
+                          <i class="fas fa-info-circle me-2"></i>Aucun membre dans cette équipe
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+              
+              <details class="teams-block">
+                <summary class="fw-semibold text-primary">
+                  <i class="fas fa-user-plus me-2"></i>Ajouter un membre
+                </summary>
+                <div class="member-table-container">
+                  <table class="table table-sm mt-3 rounded-2 bg-white shadow-sm">
+                    <thead>
+                      <tr>
+                        <th scope="col" class="p-2 text-muted">Prénom</th>
+                        <th scope="col" class="p-2 text-muted">Nom</th>
+                        <th scope="col" class="p-2 text-muted">Email</th>
+                        <th scope="col" class="p-2 text-muted">Rôle</th>
+                        <th scope="col" class="p-2 text-muted">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let a of usersNotInTeam(t)">
+                        <td>{{ a.firsName || '-' }}</td>
+                        <td>{{ a.lastName || '-' }}</td>
+                        <td>{{ a.email || '-' }}</td>
+                        <td>
+                          <span class="badge bg-info">{{ a.role || 'Membre' }}</span>
+                        </td>
+                        <td>
+                          <button (click)="memberToAdd[asId(t.id)] = asId(a.id); addMember(t)"
+                                  class="btn btn-primary btn-sm rounded-pill">
+                            <i class="fas fa-plus me-1"></i>Ajouter
+                          </button>
+                        </td>
+                      </tr>
+                      <tr *ngIf="!usersNotInTeam(t).length">
+                        <td colspan="5" class="empty p-2 text-center text-muted">
+                          <i class="fas fa-info-circle me-2"></i>Aucun membre disponible à ajouter
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Panneau Chat d'équipe -->
+  <div *ngIf="selectedTeam" class="chat-container card shadow-lg mt-4">
+    <div class="card-header chat-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">
+        <i class="fas fa-comments me-2"></i>
+        Chat - {{ selectedTeam.name }}
+      </h5>
+      <button class="btn btn-sm btn-light rounded-circle" (click)="onCloseChat()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="card-body p-0">
+      <ng-container *ngIf="chatRoomExistsMap[asId(selectedTeam.id)]; else noChatYet">
+        <!-- On construit un ChatRoom complet et on le passe au chat-window -->
+
+      </ng-container>
+
+      <ng-template #noChatYet>
+        <div class="alert alert-warning m-3" role="alert">
+          <i class="fas fa-exclamation-triangle me-2"></i>
+          Aucun chat n'est encore créé pour cette équipe.
+        </div>
+      </ng-template>
+
+      <div class="card-footer bg-light text-center">
+        <small class="text-muted">
+          Utilisez le chat pour communiquer avec les membres de l'équipe en temps réel.
+        </small>
+      </div>
+    </div>
+  </div>
+</div>

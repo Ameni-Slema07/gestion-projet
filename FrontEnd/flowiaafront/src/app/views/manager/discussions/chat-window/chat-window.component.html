@@ -1,0 +1,122 @@
+<div class="chat-window" [class.minimized]="isMinimized">
+  <!-- Header -->
+  <div class="chat-header" (click)="isMinimized && toggleMinimize()">
+    <div class="header-left">
+      <div class="conversation-avatar">
+        <img [src]="getAvatar(conversation?.teamId)" alt="Avatar">
+      </div>
+<div class="header-info">
+  <h3 class="conversation-name">
+    {{ conversation?.name || 'Chat' }}
+    <span *ngIf="unreadCount > 0" class="unread-badge">
+      {{ unreadCount }}
+    </span>
+  </h3>
+  <span class="online-status">
+    ● {{ getMemberCount() }} membres
+  </span>
+</div>
+
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn"
+              (click)="toggleMinimize(); $event.stopPropagation()"
+              title="Réduire">
+        <span class="material-icons">remove</span>
+      </button>
+      <button class="icon-btn close-btn"
+              (click)="closeChat(); $event.stopPropagation()"
+              title="Fermer">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Corps -->
+  <div class="chat-body" *ngIf="!isMinimized">
+    <div class="chat-messages" #messagesContainer>
+      <div *ngFor="let msg of messages; trackBy: trackMessage"
+           class="message-wrapper"
+           [class.own-message]="isOwnMessage(msg)">
+
+        <!-- Avatar + nom des autres -->
+        <div class="message-avatar" *ngIf="isOtherMessage(msg)">
+          <img [src]="getAvatar(msg.senderId)"
+               [alt]="displaySender(msg.senderId)"
+               [title]="displaySender(msg.senderId)">
+        </div>
+
+        <div class="message-content">
+          <div class="message-header" *ngIf="isOtherMessage(msg)">
+            <span class="sender-name">
+              {{ displaySender(msg.senderId) }}
+            </span>
+          </div>
+
+          <div class="message-bubble"
+               [ngStyle]="isOtherMessage(msg) && getMessageColor(msg.senderId) ? {
+                 'background': getMessageColor(msg.senderId),
+                 'color': '#fff'
+               } : null">
+            <p class="message-text">{{ msg.content }}</p>
+            <span class="message-time">{{ formatTime(msg.timestamp) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="messages.length === 0" class="empty-chat">
+        <span class="material-icons empty-icon">chat_bubble_outline</span>
+        <p>Aucun message pour l'instant</p>
+        <small>Commencez la conversation !</small>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-zone">
+      <div class="toolbar">
+        <button class="tool-btn" title="Ajouter un fichier">
+          <span class="material-icons">add_circle</span>
+        </button>
+        <button class="tool-btn" title="Joindre une image">
+          <span class="material-icons">image</span>
+        </button>
+        <button class="tool-btn" title="Sticker">
+          <span class="material-icons">sentiment_satisfied_alt</span>
+        </button>
+        <button class="tool-btn" title="GIF">
+          <span class="material-icons">gif</span>
+        </button>
+      </div>
+
+      <div class="input-container">
+        <input
+          type="text"
+          [(ngModel)]="newMessage"
+          (keydown.enter)="sendMessage()"
+          placeholder="Aa"
+          class="message-input"
+          autocomplete="off">
+
+        <button class="emoji-btn" title="Emoji">
+          <span class="material-icons">insert_emoticon</span>
+        </button>
+
+        <button
+          *ngIf="newMessage.trim()"
+          class="send-btn"
+          (click)="sendMessage()"
+          title="Envoyer">
+          <span class="material-icons">send</span>
+        </button>
+
+        <button
+          *ngIf="!newMessage.trim()"
+          class="like-btn"
+          title="Envoyer un pouce">
+          <span class="material-icons">thumb_up</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+.logout-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #f9fafc;
+  text-align: center;
+  padding: 20px;
+}
+
+.logout-icon {
+  font-size: 60px;
+  color: #f44336; /* rouge */
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+p {
+  margin-bottom: 30px;
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.logout-actions button {
+  margin: 0 10px;
+  min-width: 140px;
+}
+app-footer {
+  display: block;
+  width: 100%;
+  height: 60px; /* ou la hauteur souhaitée */
+  background-color: #7c3aed; /* violet pro pour rester dans ton thème */
+  color: white;
+  text-align: center;
+  line-height: 60px;
+  font-weight: 500;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+}

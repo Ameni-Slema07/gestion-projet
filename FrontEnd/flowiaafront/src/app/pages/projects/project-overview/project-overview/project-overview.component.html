@@ -1,0 +1,223 @@
+<!-- src/app/pages/project-overview/project-overview.component.html -->
+<div class="page">
+  <div class="header-section">
+    <h1 class="page-title">Vue d'ensemble des projets</h1>
+    <p class="page-subtitle">Consultez tous vos projets, équipes et tâches en un seul endroit</p>
+  
+  </div>
+  <div class="header-actions">
+    <a class="btn btn-primary" routerLink="/projects/create">Nouveau projet</a>
+  </div>
+  <div class="loading-section" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    <p>Chargement des projets...</p>
+  </div>
+  
+  <div class="alert error" *ngIf="error">
+    <div class="alert-content">
+      <span class="alert-icon">⚠️</span>
+      <span>{{ error }}</span>
+    </div>
+    <button class="retry-btn" (click)="loadAllProjectsWithDetails()">Réessayer</button>
+  </div>
+
+  <div class="projects-grid" *ngIf="!loading && projects && projects.length > 0">
+    <div class="project-card" *ngFor="let project of projects" [class.expanded]="isExpanded(asId(project.id))">
+      <div class="project-header" (click)="toggleProject(asId(project.id))">
+        <div class="project-main-info">
+          <div class="project-title-section">
+            <h3 class="project-name">{{ project.name }}</h3>
+            <div class="project-meta">
+              <span class="project-manager">
+                <span class="meta-label">Manager:</span>
+                <span class="user-badge">
+                  <span class="user-avatar"></span>
+                  {{ displayUser(project.managerInfo) }}
+                </span>
+              </span>
+              <span class="project-date">
+                <span class="meta-label">Créé le:</span>
+                {{ formatDate(project.createdAt) }}
+              </span>
+            </div>
+          </div>
+          
+          <div class="project-status-section">
+            <span class="status-chip {{ getStatusClass(project.status || ProjectStatus.PLANNED) }}">
+              {{ getStatusLabel(project.status || ProjectStatus.PLANNED) }}
+            </span>
+            <div class="expand-icon">
+              {{ isExpanded(asId(project.id)) ? '▼' : '►' }}
+            </div>
+          </div>
+        </div>
+
+        <div class="project-stats">
+          <div class="stat-card">
+            <div class="stat-number">{{ project.memberCount || 0 }}</div>
+            <div class="stat-label">Membres</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">{{ project.teams?.length || 0 }}</div>
+            <div class="stat-label">Équipes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">{{ project.taskCount || 0 }}</div>
+            <div class="stat-label">Tâches</div>
+          </div>
+          <div class="stat-card" *ngIf="project.deadline">
+            <div class="stat-number">{{ formatDate(project.deadline) }}</div>
+            <div class="stat-label">Échéance</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-details" *ngIf="isExpanded(asId(project.id))">
+        <!-- Description du projet -->
+        <div class="detail-section" *ngIf="project.description">
+          <h4 class="section-title">
+            <span class="section-icon">📝</span>
+            Description
+          </h4>
+          <p class="project-description">{{ project.description }}</p>
+        </div>
+
+        <!-- Équipes et membres -->
+        <div class="detail-section" *ngIf="project.teamsWithMembers && project.teamsWithMembers.length > 0">
+          <h4 class="section-title">
+            <span class="section-icon">👥</span>
+            Équipes et membres ({{ project.teamsWithMembers.length }})
+          </h4>
+          <div class="teams-grid">
+            <div class="team-card" *ngFor="let team of project.teamsWithMembers">
+              <div class="team-header">
+                <h5 class="team-name">{{ team.name }}</h5>
+                <span class="team-member-count">{{ team.members?.length || 0 }} membres</span>
+              </div>
+              <div class="members-list">
+                <div class="member-item" *ngFor="let member of team.members">
+                  <div class="member-avatar"></div>
+                  <div class="member-info">
+                    <div class="member-name">{{ displayUser(member) }}</div>
+                    <div class="member-role" *ngIf="member.email">{{ member.email }}</div>
+                  </div>
+                </div>
+                <div class="no-members" *ngIf="!team.members || team.members.length === 0">
+                  <span class="muted-text">Aucun membre dans cette équipe</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tâches assignées -->
+        <div class="detail-section" *ngIf="project.assignedTasks && project.assignedTasks.length > 0">
+          <h4 class="section-title">
+            <span class="section-icon">✅</span>
+            Tâches assignées ({{ project.assignedTasks.length }})
+          </h4>
+          <div class="tasks-container">
+            <div class="task-card" *ngFor="let task of project.assignedTasks">
+              <div class="task-header">
+                <h5 class="task-title">{{ task.title }}</h5>
+                <div class="task-meta">
+                  <span class="task-priority {{ getPriorityClass(task.priority || TaskPriority.MEDIUM) }}">
+                    {{ getPriorityLabel(task.priority || TaskPriority.MEDIUM) }}
+                  </span>
+                  <span class="task-duration" *ngIf="task.duration">
+                    ⏱️ {{ task.duration }}h
+                  </span>
+                </div>
+              </div>
+              
+              <div class="task-content">
+                <p class="task-description" *ngIf="task.description">{{ task.description }}</p>
+                
+                <div class="task-details">
+                  <div class="task-assignee">
+                    <span class="detail-label">Assignée à:</span>
+                    <span class="user-info">
+                      <span class="user-avatar-small"></span>
+                      {{ displayUser(getUserById(task.assignedUserId!)) }}
+                    </span>
+                  </div>
+                  
+                  <div class="task-status-info">
+                    <span class="detail-label">Statut:</span>
+                    <span class="task-status {{ getTaskStatusClass(task.status || TaskStatus.TO_DO) }}">
+                      {{ getTaskStatusLabel(task.status || TaskStatus.TO_DO) }}
+                    </span>
+                  </div>
+                  
+                  <div class="task-dates">
+                    <span class="detail-label">Échéance:</span>
+                    <span class="due-date">{{ formatDate(task.dueDate) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tâches non assignées -->
+        <div class="detail-section" *ngIf="project.unassignedTasks && project.unassignedTasks.length > 0">
+          <h4 class="section-title">
+            <span class="section-icon">⏳</span>
+            Tâches non assignées ({{ project.unassignedTasks.length }})
+          </h4>
+          <div class="tasks-container">
+            <div class="task-card unassigned" *ngFor="let task of project.unassignedTasks">
+              <div class="task-header">
+                <h5 class="task-title">{{ task.title }}</h5>
+                <div class="task-meta">
+                  <span class="task-priority {{ getPriorityClass(task.priority || TaskPriority.MEDIUM) }}">
+                    {{ getPriorityLabel(task.priority || TaskPriority.MEDIUM) }}
+                  </span>
+                  <span class="task-duration" *ngIf="task.duration">
+                    ⏱️ {{ task.duration }}h
+                  </span>
+                </div>
+              </div>
+              
+              <div class="task-content">
+                <p class="task-description" *ngIf="task.description">{{ task.description }}</p>
+                
+                <div class="task-details">
+                  <div class="task-status-info">
+                    <span class="detail-label">Statut:</span>
+                    <span class="task-status {{ getTaskStatusClass(task.status || TaskStatus.TO_DO) }}">
+                      {{ getTaskStatusLabel(task.status || TaskStatus.TO_DO) }}
+                    </span>
+                  </div>
+                  
+                  <div class="task-dates">
+                    <span class="detail-label">Échéance:</span>
+                    <span class="due-date">{{ formatDate(task.dueDate) }}</span>
+                  </div>
+                  
+                  <div class="unassigned-notice">
+                    <span class="warning-text">⚠️ En attente d'assignation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message si pas de tâches -->
+        <div class="empty-state" *ngIf="!project.tasks || project.tasks.length === 0">
+          <div class="empty-icon">📋</div>
+          <h4>Aucune tâche dans ce projet</h4>
+          <p class="muted-text">Commencez par créer des tâches pour votre équipe</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && (!projects || projects.length === 0)">
+    <div class="empty-icon">🚀</div>
+    <h4>Aucun projet trouvé</h4>
+    <p class="muted-text">Commencez par créer votre premier projet</p>
+    <a class="btn btn-primary" routerLink="/projects/create">Créer un projet</a>
+  </div>
+</div>

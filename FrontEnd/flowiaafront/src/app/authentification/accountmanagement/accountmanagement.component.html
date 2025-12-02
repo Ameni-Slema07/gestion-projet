@@ -1,0 +1,182 @@
+<!-- src/app/pages/accountmanagement/accountmanagement.component.html -->
+<section class="page">
+  <div class="header-section">
+    <h1 class="page-title">Gerer les comptes</h1>
+    <p class="page-subtitle">Consultez tous les utilisateurs et les gerer</p>
+  </div>
+
+  <div class="bar">
+    <div class="left">
+      <label>Recherche</label>
+      <input type="text" placeholder="Nom, email, rôle…" [(ngModel)]="search" (input)="onSearch($event)" />
+    </div>
+    <div class="right">
+      <button class="btn vio gradient" (click)="openCreate()">Créer un compte</button>
+    </div>
+  </div>
+
+  <div *ngIf="alert" class="alert" [class.ok]="alert.type==='success'" [class.err]="alert.type==='error'">
+    {{ alert.text }}
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="custom-column-header">Utilisateur</th>
+          <th class="custom-column-header">Email</th>
+          <th class="custom-column-header">Téléphone</th>
+          <th class="custom-column-header">Rôle</th>
+          <th class="custom-column-header">Statut</th>
+          <th class="custom-column-header actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of accountsList">
+          <td class="custom-table-cell">
+            <div class="usercell">
+              <div class="ring"><div class="avatar">{{ (u.firsName || u.userName || 'U') | slice:0:1 | uppercase }}</div></div>
+              <div class="u-meta">
+                <div class="title">{{ u.firsName }} {{ u.lastName }}</div>
+                <div class="desc">{{ '@' + u.userName }}</div>
+              </div>
+            </div>
+          </td>
+          <td class="custom-table-cell">{{ u.email }}</td>
+          <td class="custom-table-cell">{{ u.phoneNumber || '—' }}</td>
+          <td class="custom-table-cell">
+            <span class="chip"
+                  [class.pill-admin]="u.role==='Admin'"
+                  [class.pill-manager]="u.role==='Manager'"
+                  [class.pill-membre]="u.role==='Membre'">
+              {{ u.role || '—' }}
+            </span>
+          </td>
+          <td class="custom-table-cell">
+            <span [class.custom-status-enable]="isActive(u)" [class.custom-status-disable]="!isActive(u)">
+              {{ isActive(u) ? 'Activé' : 'Désactivé' }}
+            </span>
+          </td>
+          <td class="actions custom-table-cell">
+            <div class="row-actions">
+              <button class="btn ghost" (click)="openEdit(u)">Éditer</button>
+              <button class="btn vio gradient" *ngIf="isActive(u)" (click)="banUser(u)">Désactiver</button>
+              <button class="btn vio gradient" *ngIf="!isActive(u)" (click)="enableUser(u)">Activer</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="!accountsList?.length">
+          <td colspan="6" class="muted">Aucun compte.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Disable -->
+  <div class="dialog" *ngIf="displayBanAccount">
+    <div class="dialog-card pop">
+      <div class="pop-head danger">
+        <h3>Confirmer la désactivation</h3>
+        <button class="icon" (click)="displayBanAccount=false">&times;</button>
+      </div>
+      <div class="pop-body">Voulez-vous désactiver le compte <strong>{{ userName }}</strong> ?</div>
+      <div class="pop-actions">
+        <button class="btn ghost" (click)="displayBanAccount=false">Annuler</button>
+        <button class="btn vio gradient" (click)="confirmBanAccount()">Désactiver</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enable -->
+  <div class="dialog" *ngIf="displayEnableAccount">
+    <div class="dialog-card pop">
+      <div class="pop-head success">
+        <h3>Confirmer l’activation</h3>
+        <button class="icon" (click)="displayEnableAccount=false">&times;</button>
+      </div>
+      <div class="pop-body">Voulez-vous activer le compte <strong>{{ userName }}</strong> ?</div>
+      <div class="pop-actions">
+        <button class="btn ghost" (click)="displayEnableAccount=false">Annuler</button>
+        <button class="btn vio gradient" (click)="confirmEnableAccount()">Activer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create -->
+  <div class="dialog" *ngIf="signupDialog">
+    <div class="dialog-card pop">
+      <div class="pop-head">
+        <h3>Nouveau compte</h3>
+        <button class="icon" (click)="signupDialog=false">&times;</button>
+      </div>
+      <div class="pop-body">
+        <div class="form">
+          <label>Prénom</label>
+          <input type="text" [(ngModel)]="signupRequest.firstName" />
+          <label>Nom</label>
+          <input type="text" [(ngModel)]="signupRequest.lastName" />
+          <label>Nom d’utilisateur</label>
+          <input type="text" [(ngModel)]="signupRequest.username" />
+          <label>Email</label>
+          <input type="email" [(ngModel)]="signupRequest.email" />
+          <div class="grid2">
+            <div>
+              <label>Téléphone</label>
+              <input type="text" [(ngModel)]="signupRequest.phoneNumber" />
+            </div>
+            <div>
+              <label>Rôle</label>
+              <select [(ngModel)]="signupRequest.role">
+                <option value="" disabled selected>-- Choisir un rôle --</option>
+                <option *ngFor="let r of option" [value]="r">{{ r }}</option>
+              </select>
+            </div>
+          </div>
+          <label>Mot de passe</label>
+          <input type="password" [(ngModel)]="signupRequest.password" />
+        </div>
+      </div>
+      <div class="pop-actions">
+        <button class="btn ghost" (click)="signupDialog=false">Annuler</button>
+        <button class="btn vio gradient" (click)="createAccount()">Créer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit -->
+  <div class="dialog" *ngIf="editDialog">
+    <div class="dialog-card pop">
+      <div class="pop-head">
+        <h3>Modifier le compte</h3>
+        <button class="icon" (click)="editDialog=false">&times;</button>
+      </div>
+      <div class="pop-body">
+        <div class="form">
+          <label>Prénom</label>
+          <input type="text" [(ngModel)]="editRequest.firstName" />
+          <label>Nom</label>
+          <input type="text" [(ngModel)]="editRequest.lastName" />
+          <label>Nom d’utilisateur</label>
+          <input type="text" [(ngModel)]="editRequest.username" />
+          <label>Email</label>
+          <input type="email" [(ngModel)]="editRequest.email" />
+          <div class="grid2">
+            <div>
+              <label>Téléphone</label>
+              <input type="text" [(ngModel)]="editRequest.phoneNumber" />
+            </div>
+            <div>
+              <label>Rôle</label>
+              <!-- Rôle non modifiable: affichage en lecture seule -->
+              <input type="text" [value]="editRequest.role" readonly class="readonly" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pop-actions">
+        <button class="btn ghost" (click)="editDialog=false">Annuler</button>
+        <button class="btn vio gradient" (click)="updateAccount()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</section>

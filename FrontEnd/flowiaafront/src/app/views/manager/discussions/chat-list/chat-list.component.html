@@ -1,0 +1,6 @@
+
+<div class="chat-list">
+  <div *ngFor="let chatRoom of chatRooms" class="chat-room-item" (click)="selectChatRoom(chatRoom)">
+    {{ chatRoom.name }}
+  </div>
+</div>

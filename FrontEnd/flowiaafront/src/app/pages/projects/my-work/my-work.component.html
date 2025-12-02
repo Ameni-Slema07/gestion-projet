@@ -1,0 +1,150 @@
+<!-- src/app/pages/my-work/my-work.component.html -->
+<div class="page">
+        <div class="header-section">
+    <h1 class="page-title">Mon Travail  </h1>
+    <p class="page-subtitle">Consultez tous mes taches</p>
+
+  </div> 
+  <!-- Filtres -->
+  <div class="filters">
+    <input name="search" type="text"
+           placeholder="Rechercher titre/description"
+           [(ngModel)]="q" (ngModelChange)="onFiltersChange()"/>
+
+    <div class="group">
+      <label>Statuts</label>
+      <label>
+        <input type="checkbox"
+               [ngModel]="selStatuses.has(TaskStatus.TO_DO)"
+               (ngModelChange)="toggleStatus(TaskStatus.TO_DO, $event)"> À faire
+      </label>
+      <label>
+        <input type="checkbox"
+               [ngModel]="selStatuses.has(TaskStatus.IN_PROGRESS)"
+               (ngModelChange)="toggleStatus(TaskStatus.IN_PROGRESS, $event)"> En cours
+      </label>
+      <label>
+        <input type="checkbox"
+               [ngModel]="selStatuses.has(TaskStatus.BLOCKED)"
+               (ngModelChange)="toggleStatus(TaskStatus.BLOCKED, $event)"> Bloqué
+      </label>
+      <label>
+        <input type="checkbox"
+               [ngModel]="selStatuses.has(TaskStatus.DONE)"
+               (ngModelChange)="toggleStatus(TaskStatus.DONE, $event)"> Terminé
+      </label>
+    </div>
+
+    <div class="group">
+      <label>Priorités</label>
+      <label>
+        <input type="checkbox"
+               [ngModel]="selPriorities.has(TaskPriority.CRITICAL)"
+               (ngModelChange)="togglePriority(TaskPriority.CRITICAL, $event)"> Critique
+      </label>
+      <label>
+        <input type="checkbox"
+               [ngModel]="selPriorities.has(TaskPriority.HIGH)"
+               (ngModelChange)="togglePriority(TaskPriority.HIGH, $event)"> Haute
+      </label>
+      <label>
+        <input type="checkbox"
+               [ngModel]="selPriorities.has(TaskPriority.MEDIUM)"
+               (ngModelChange)="togglePriority(TaskPriority.MEDIUM, $event)"> Moyenne
+      </label>
+      <label>
+        <input type="checkbox"
+               [ngModel]="selPriorities.has(TaskPriority.LOW)"
+               (ngModelChange)="togglePriority(TaskPriority.LOW, $event)"> Faible
+      </label>
+    </div>
+
+    <div class="group">
+      <label>
+        <input name="onlyLate" type="checkbox"
+               [(ngModel)]="onlyLate" (ngModelChange)="onFiltersChange()"> Seulement en retard
+      </label>
+      <label>Échéance ≤
+        <input name="soonDays" type="number" min="0" style="width:64px"
+               [(ngModel)]="soonDays" (ngModelChange)="onFiltersChange()"> jours
+      </label>
+    </div>
+  </div>
+
+  <div class="muted" *ngIf="loading">Chargement…</div>
+  <div class="alert" *ngIf="error">{{ error }}</div>
+
+  <section *ngFor="let v of views" class="project-card">
+    <header class="header">
+      <div class="title">
+        <h3>{{ v.project.name }}</h3>
+        <span class="teams" *ngIf="v.myTeams.length">Équipes: {{ teamNames(v) }}</span>
+      </div>
+      <div class="meta">
+        <span class="deadline" *ngIf="v.project.deadline">Échéance: {{ v.project.deadline | date:'yyyy-MM-dd' }}</span>
+      </div>
+    </header>
+
+    <div class="board">
+      <div class="col">
+        <h4>À faire</h4>
+        <div [class]="cardClass(t)" *ngFor="let t of v.filtered[TaskStatus.TO_DO]">
+          <span class="p-badge" [class]="priorityClass(t)">{{ labelPriority(t.priority) }}</span>
+          <div class="t-title">{{ t.title }}</div>
+          <div class="t-desc" *ngIf="t.description">{{ t.description }}</div>
+          <div class="t-meta" *ngIf="t.dueDate">Due: {{ t.dueDate | date:'yyyy-MM-dd' }}</div>
+          <div class="actions">
+            <button (click)="move(t, TaskStatus.IN_PROGRESS)">Démarrer</button>
+            <button (click)="move(t, TaskStatus.BLOCKED)">Bloquer</button>
+            <button (click)="move(t, TaskStatus.DONE)">Terminer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <h4>En cours</h4>
+        <div [class]="cardClass(t)" *ngFor="let t of v.filtered[TaskStatus.IN_PROGRESS]">
+          <span class="p-badge" [class]="priorityClass(t)">{{ labelPriority(t.priority) }}</span>
+          <div class="t-title">{{ t.title }}</div>
+          <div class="t-desc" *ngIf="t.description">{{ t.description }}</div>
+          <div class="t-meta" *ngIf="t.dueDate">Due: {{ t.dueDate | date:'yyyy-MM-dd' }}</div>
+          <div class="actions">
+            <button (click)="move(t, TaskStatus.TO_DO)">Remettre</button>
+            <button (click)="move(t, TaskStatus.BLOCKED)">Bloquer</button>
+            <button (click)="move(t, TaskStatus.DONE)">Terminer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <h4>Bloqué</h4>
+        <div [class]="cardClass(t)" *ngFor="let t of v.filtered[TaskStatus.BLOCKED]">
+          <span class="p-badge" [class]="priorityClass(t)">{{ labelPriority(t.priority) }}</span>
+          <div class="t-title">{{ t.title }}</div>
+          <div class="t-desc" *ngIf="t.description">{{ t.description }}</div>
+          <div class="t-meta" *ngIf="t.dueDate">Due: {{ t.dueDate | date:'yyyy-MM-dd' }}</div>
+          <div class="actions">
+            <button (click)="move(t, TaskStatus.IN_PROGRESS)">Reprendre</button>
+            <button (click)="move(t, TaskStatus.TO_DO)">À faire</button>
+            <button (click)="move(t, TaskStatus.DONE)">Terminer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <h4>Terminé</h4>
+        <div [class]="cardClass(t)" class="done" *ngFor="let t of v.filtered[TaskStatus.DONE]">
+          <span class="p-badge" [class]="priorityClass(t)">{{ labelPriority(t.priority) }}</span>
+          <div class="t-title">{{ t.title }}</div>
+          <div class="t-desc" *ngIf="t.description">{{ t.description }}</div>
+          <div class="t-meta" *ngIf="t.dueDate">Due: {{ t.dueDate | date:'yyyy-MM-dd' }}</div>
+          <div class="actions">
+            <button (click)="move(t, TaskStatus.IN_PROGRESS)">Réouvrir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div *ngIf="!loading && !views.length" class="muted">Aucune tâche affectée.</div>
+</div>

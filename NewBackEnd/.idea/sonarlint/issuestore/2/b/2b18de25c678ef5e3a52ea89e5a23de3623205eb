@@ -1,0 +1,42 @@
+
+}
+java:S1192å"ZDefine a constant instead of duplicating this literal "Error: Role is not found." 5 times.(ÉÿÊ–ùÿÿÿÿ8ï†­˜3
+r
+java:S1192|"PDefine a constant instead of duplicating this literal "User not found." 3 times.(ü×ÓÃıÿÿÿÿ8ï†­˜3
+M
+java:S1066½"/Merge this if statement with the enclosing one.(¦ÅãÉ8ğ†­˜3
+J
+java:S5411X"(Use a primitive boolean expression here.(ˆŸ¿ÿÿÿÿÿ8ò†­˜3
+F
+java:S5411Å"(Use a primitive boolean expression here.(‡Ö…²8ò†­˜3
+F
+java:S5411Ì"(Use a primitive boolean expression here.(Œ‰ÓŒ8ò†­˜3
+v	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(Á™¢8ö†­˜3
+m
+java:S3655i"PCall "Optional#isPresent()" or "!Optional#isEmpty()" before accessing the value.(ëóô¸8¨‡­˜3
+r
+java:S3655O"PCall "Optional#isPresent()" or "!Optional#isEmpty()" before accessing the value.(Š¿’µıÿÿÿÿ8ª‡­˜3
+m
+java:S3655N"PCall "Optional#isPresent()" or "!Optional#isEmpty()" before accessing the value.(‡èˆÂ8ª‡­˜3
+A
+java:S3751C"Make this method non "private".(®Ü´Úıÿÿÿÿ8³‡­˜3
+A
+java:S3751W"Make this method non "private".(¬ÙĞÀùÿÿÿÿ8¾‡­˜3
+U
+java:S1854i"8Remove this useless assignment to local variable "user".(ëóô¸8Á‡­˜3
+F
+java:S1481i")Remove this unused "user" local variable.(ëóô¸8Â‡­˜3
+^
+java:S1854†";Remove this useless assignment to local variable "instant".(íò±Êşÿÿÿÿ8Ä‡­˜3
+O
+java:S1481†",Remove this unused "instant" local variable.(íò±Êşÿÿÿÿ8É‡­˜3
+[
+java:S1854 "8Remove this useless assignment to local variable "user".(®ô×Üúÿÿÿÿ8Ó‡­˜3
+I
+java:S1452Ÿ"&Remove usage of generic wildcard type.(ÛÑÜÿÿÿÿÿ8Õ‡­˜3
+L
+java:S1481 ")Remove this unused "user" local variable.(®ô×Üúÿÿÿÿ8×‡­˜3
+D
+java:S1452®"&Remove usage of generic wildcard type.(¨­³­8Ù‡­˜3
+I
+java:S1452º"&Remove usage of generic wildcard type.(éã°éúÿÿÿÿ8Ş‡­˜3

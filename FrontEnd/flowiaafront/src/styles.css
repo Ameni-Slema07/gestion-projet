@@ -1,0 +1,91 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+/* PrimeNG thème et icônes */
+
+
+/* si vous utilisez un thème PrimeNG, décommentez-en un
+@import "primeng/resources/themes/lara-light-indigo/theme.css";
+*/
+
+
+/* ===== PrimeNG p-dialog – base ===== */
+:root { color-scheme: light; }
+body { margin: 0; }
+.p-dialog-mask {
+  background: rgba(0, 0, 0, 0.934);
+  backdrop-filter: blur(2px);
+  z-index: 1100 !important;
+}
+
+.p-dialog {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 60px rgba(0,0,0,.25);
+  transform: translateZ(0);
+  animation: pdlg-pop .14s ease-out;
+}
+
+@keyframes pdlg-pop {
+  from { transform: translateY(6px) scale(.985); opacity: .0; }
+  to   { transform: translateY(0)  scale(1);     opacity: 1; }
+}
+
+/* Header */
+.p-dialog .p-dialog-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+}
+.p-dialog .p-dialog-title { font-size: 16px; font-weight: 700; letter-spacing: .2px; }
+.p-dialog .p-dialog-header-icons { gap: 6px; }
+.p-dialog .p-dialog-header-icon { width: 36px; height: 36px; border-radius: 10px; color: #333; }
+.p-dialog .p-dialog-header-icon:hover { background: #f2f2f2; }
+
+/* Content */
+.p-dialog .p-dialog-content {
+  padding: 16px 18px;
+  background: #fff;
+  color: #222;
+  max-height: calc(86vh - 120px);
+  overflow: auto;
+}
+
+/* Footer */
+.p-dialog .p-dialog-footer {
+  padding: 12px 18px;
+  border-top: 1px solid #eee;
+  background: #fff;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Tailles utilitaires via styleClass */
+.p-dialog.dlg-sm { width: min(420px, 92vw); }
+.p-dialog.dlg-md { width: min(640px, 94vw); }
+.p-dialog.dlg-lg { width: min(860px, 96vw); }
+.p-dialog.dlg-xl { width: min(1040px, 96vw); }
+
+@media (max-width: 768px) {
+  .p-dialog.dlg-lg,
+  .p-dialog.dlg-xl { width: 96vw; }
+  .p-dialog .p-dialog-content { max-height: calc(90vh - 110px); }
+}
+
+/* Boutons (PrimeNG .p-button) — optionnel */
+.p-dialog .p-button { border-radius: 10px; padding: .65rem 1rem; font-weight: 600; }
+.p-dialog .p-button.p-button-text { color: #444; }
+.p-dialog .p-button.p-button-text:hover { background: #f5f5f5; }
+
+/* Variante thème */
+.p-dialog.theme-primary .p-dialog-header { background: #6e3cff; color: #fff; }
+.p-dialog.theme-primary .p-dialog-title { color: #fff; }
+.p-dialog.theme-primary .p-dialog-header-icon { color: #fff; }
+.p-dialog.theme-primary .p-dialog-header-icon:hover { background: rgba(255,255,255,.12); }
+
+/* Correction body scroll quand modal ouverte */
+.p-overflow-hidden { overflow: hidden !important; }
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

@@ -1,0 +1,158 @@
+<div class="landing-page-container">
+  
+  <header class="app-header">
+    <div class="logo-slogan-container">
+      <img src="assets/img/logo.flowia.png" alt="Logo de Flowia" class="logo">
+      <span class="slogan">Votre flux de travail, simplifié.</span>
+    </div>
+    <nav>
+      <button class="btn btn-login" (click)="goToLogin()">Connexion</button>
+      <button class="btn btn-signup" (click)="goToSignup()">Inscription</button>
+    </nav>
+  </header>
+
+
+
+<!-- Bannière Hero avec image en background -->
+<section class="hero-section" aria-labelledby="hero-title" aria-describedby="hero-desc">
+  <div class="hero-overlay">
+    <h1 id="hero-title" class="title">
+      Gérez vos projets avec <span>Flowia</span>
+    </h1>
+    <p id="hero-desc" class="subtitle">
+      Organisez, collaborez et atteignez vos objectifs avec notre plateforme de gestion de projet intuitive et puissante.
+    </p>
+
+    <div class="cta-buttons">
+      <button class="btn btn-primary" (click)="goToSignup()">Commencer gratuitement</button>
+      <button class="btn btn-secondary" (click)="goToFeatures()">Découvrir les fonctionnalités</button>
+    </div>
+  </div>
+</section>
+
+  <section class="features-section">
+    <h2>Exemples d'utilisation</h2>
+    <p>Découvrez comment Flowia transforme votre productivité.</p>
+    <div class="features-grid">
+      
+      <div class="feature-card">
+        <div class="icon-placeholder">📝</div>
+        <h3>Organisation des tâches</h3>
+        <p>Créez, assignez et suivez les tâches de votre équipe avec un tableau Kanban interactif.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="icon-placeholder">💬</div>
+        <h3>Communication centralisée</h3>
+        <p>Échangez des commentaires, partagez des fichiers et restez connectés avec vos collaborateurs.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-placeholder">📊</div>
+        <h3>Tableaux de bord personnalisés</h3>
+        <p>Visualisez l'avancement de vos projets et identifiez les goulots d'étranglement en un coup d'œil.</p>
+      </div>
+
+    </div>
+  </section>
+  
+  <section id="features-section" class="detailed-features-section">
+    <div class="features-grid-header">
+        <h2>Fonctionnalités Détaillées</h2>
+        <p>Conçues pour les équipes modernes qui veulent rester productives.</p>
+    </div>
+    <div class="features-grid-extended">
+        <div class="feature-card">
+            <div class="icon-placeholder">📝</div>
+            <h3>Gestion des Tâches Avancée</h3>
+            <p>Créez, assignez et suivez des tâches avec des échéances, des priorités et des checklists. Utilisez notre tableau Kanban pour une vue d'ensemble intuitive du flux de travail.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-placeholder">💬</div>
+            <h3>Collaboration en Temps Réel</h3>
+            <p>Communiquez directement au sein des projets. Mentionnez les membres de l'équipe, partagez des fichiers et suivez l'historique des discussions pour une collaboration sans faille.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-placeholder">📊</div>
+            <h3>Tableaux de Bord Personnalisables</h3>
+            <p>Suivez l'avancement de vos projets, l'état de vos équipes et les métriques clés avec des graphiques et des rapports. Obtenez une vue claire de la performance en un coup d'œil.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-placeholder">🤖</div>
+            <h3>Automatisation du Flux de Travail</h3>
+            <p>Gagnez du temps en automatisant les tâches répétitives. Créez des règles simples, par exemple "Si une tâche est terminée, notifier le chef de projet".</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-placeholder">📁</div>
+            <h3>Gestion Documentaire Centralisée</h3>
+            <p>Stockez, organisez et partagez tous vos documents de projet en un seul endroit. Ne perdez plus jamais un fichier important.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-placeholder">🗓️</div>
+            <h3>Planification Efficace</h3>
+            <p>Visualisez vos projets sur des calendriers partagés et des diagrammes de Gantt pour planifier les délais et gérer les ressources avec précision.</p>
+        </div>
+    </div>
+  </section>
+
+  <section class="testimonials-section">
+    <h2>Ce qu'ils disent de nous</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p>"Flowia a révolutionné la façon dont notre équipe gère nos sprints de développement. Nous sommes plus rapides et plus organisés que jamais."</p>
+        <div class="author">
+          <img src="/src/assets/img/profile.jpg" alt="Avatar de Jean Dupont" class="avatar">
+          <p><strong>Jean Dupont</strong><br>Chef de projet chez TechSolutions Inc.</p>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"La collaboration est devenue un jeu d'enfant. Nous avons réduit le nombre de nos réunions de 30% grâce à la communication centralisée de Flowia."</p>
+        <div class="author">
+          <img src="assets/img/profile.png" alt="Avatar de Marie Leblanc" class="avatar">
+          <p><strong>Marie Leblanc</strong><br>Directrice Marketing chez CréaPub.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="cta-section">
+    <h2>Prêt à transformer votre productivité ?</h2>
+    <p>Commencez dès aujourd'hui et voyez la différence.</p>
+    <button class="btn btn-primary" (click)="goToSignup()">Commencer gratuitement</button>
+  
+  </section>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-section about">
+        <img src="assets/logo-flowia-white.png" alt="Logo Flowia" class="logo-footer">
+        <p>Votre flux de travail, simplifié. Flowia est une plateforme de gestion de projet intuitive conçue pour les équipes modernes.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#">Fonctionnalités</a></li>
+          <li><a href="#">Tarifs</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact">
+        <h4>Contact</h4>
+<p>Email: <a href="mailto:contact&#64;flowia.com">contact&#64;flowia.com</a></p>
+        <p>Téléphone: +1 (123) 456-7890</p>
+        <p>Adresse: 123 Rue de la Productivité, 75001 Paris</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Flowia. Tous droits réservés. | <a href="#">Politique de Confidentialité</a></p>
+    </div>
+  </footer>
+  
+</div>

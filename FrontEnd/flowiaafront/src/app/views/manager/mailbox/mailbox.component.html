@@ -1,0 +1,80 @@
+<div class="dashboard-container">
+
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="mailbox-container">
+
+        <!-- ================= Envoi d'Email ================= -->
+        <div class="mailbox-send card">
+          <h2>📤 Envoyer un Email</h2>
+          <form (ngSubmit)="sendEmail()" #emailForm="ngForm">
+            <div class="form-group">
+              <label for="toEmail">Destinataire</label>
+              <input type="email" id="toEmail" name="toEmail" [(ngModel)]="toEmail" required placeholder="exemple@domaine.com" />
+            </div>
+            <div class="form-group">
+              <label for="subject">Objet</label>
+              <input type="text" id="subject" name="subject" [(ngModel)]="subject" required placeholder="Sujet du message" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" [(ngModel)]="message" rows="5" required placeholder="Écrire votre message..."></textarea>
+            </div>
+            <button type="submit" class="btn-send">📨 Envoyer</button>
+          </form>
+        </div>
+
+        <!-- ================= Boîte de Réception ================= -->
+        <div class="mailbox-inbox card">
+          <h2>📥 Messages Reçus</h2>
+          <ul class="message-list">
+            <li *ngFor="let mail of inbox; let i = index" (click)="openMessage(i)" [class.active]="selectedMessageIndex === i">
+              <strong>{{ mail.from }}</strong> — {{ mail.subject }}
+              <span class="date">{{ mail.date }}</span>
+            </li>
+          </ul>
+
+          <div *ngIf="selectedMessage" class="message-detail">
+            <h3>{{ selectedMessage.subject }}</h3>
+            <p><strong>De:</strong> {{ selectedMessage.from }}</p>
+            <p class="body">{{ selectedMessage.body }}</p>
+            <textarea [(ngModel)]="replyMessage" placeholder="Répondre à ce message..." rows="4"></textarea>
+            <button class="btn-reply" (click)="sendReply()">↩️ Répondre</button>
+          </div>
+        </div>
+
+        <!-- ================= Calendrier ================= -->
+        <div class="calendar-box card" style="flex:1;">
+          <full-calendar [options]="calendarOptions"></full-calendar>
+        </div>
+      </div>
+
+      <!-- ================= Modale de création d'événement ================= -->
+<div class="event-modal" [class.show]="showEventModal">
+  <div class="event-modal-content">
+    <h2>📅 Ajouter un événement</h2>
+    <form (ngSubmit)="addEvent()" #eventForm="ngForm">
+      <div class="form-group">
+        <label for="eventName">Nom de l'événement</label>
+        <input type="text" id="eventName" name="eventName" [(ngModel)]="eventName" placeholder="Nom de l'événement" required />
+      </div>
+      <div class="form-group">
+        <label for="eventDate">Date</label>
+        <input type="date" id="eventDate" name="eventDate" [(ngModel)]="eventDate" required />
+      </div>
+      <button type="submit" class="btn btn-add">➕ Ajouter</button>
+      <button type="button" class="btn btn-cancel" (click)="closeEventModal()">✖️ Annuler</button>
+    </form>
+  </div>
+</div>
+
+      <!-- ================= Modale d'Alerte ================= -->
+      <div class="modal" *ngIf="showAlert">
+        <div class="modal-content">
+          <h3>⚠️ Attention</h3>
+          <p>{{ alertMessage }}</p>
+          <button (click)="closeAlert()" class="btn-close">Fermer</button>
+        </div>
+      </div>
+    </main>
+  </div>
+

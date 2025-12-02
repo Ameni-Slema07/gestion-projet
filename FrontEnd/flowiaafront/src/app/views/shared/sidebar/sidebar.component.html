@@ -1,0 +1,163 @@
+<aside class="sidebar" [class.closed]="!isOpen" role="complementary" aria-label="Barre latérale">
+  <!-- Logo -->
+  <div class="logo-container">
+    <a routerLink="/" class="logo-link" [attr.aria-label]="isOpen ? 'Accueil' : null">
+      <img src="assets/img/logo.flowia-.png" alt="Flowia" [class.small]="!isOpen" />
+    </a>
+  </div>
+
+  <nav class="nav" role="navigation" aria-label="Menu principal">
+    <ng-container [ngSwitch]="userRole">
+
+      <!-- ADMIN -->
+      <ul *ngSwitchCase="'Admin'" class="sidebar-menu">
+        <li>
+          <a routerLink="/Admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact:true }"
+             [attr.title]="!isOpen ? 'Dashboard' : null">
+            <span class="material-icons">space_dashboard</span><span class="label" *ngIf="isOpen">Dashboard</span>
+          </a>
+        </li>
+        <!-- Chat Rooms -->
+
+        <li *ngFor="let room of chatRooms">
+          <a (click)="openChat(room)" [class.active]="router.isActive('/chat/' + room.teamId, true)" [attr.title]="!isOpen ? room.name : null" style="cursor: pointer;">
+            <span class="material-icons">chat</span><span class="label" *ngIf="isOpen">{{ room.name }}</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Admin/users" routerLinkActive="active" [attr.title]="!isOpen ? 'Utilisateurs' : null">
+            <span class="material-icons">groups</span><span class="label" *ngIf="isOpen">Utilisateurs</span>
+          </a>
+        </li>
+     
+
+        <li>
+          <a routerLink="/Admin/projects" routerLinkActive="active" [attr.title]="!isOpen ? 'Projets' : null">
+            <span class="material-icons">folder_open</span><span class="label" *ngIf="isOpen">Projets</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Admin/user/Competence" routerLinkActive="active" [attr.title]="!isOpen ? 'Compétences' : null">
+            <span class="material-icons">school</span><span class="label" *ngIf="isOpen">Compétences</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Admin/mail" routerLinkActive="active" [attr.title]="!isOpen ? 'Messagerie' : null">
+            <span class="material-icons">mail</span><span class="label" *ngIf="isOpen">Messagerie</span>
+          </a>
+        </li>
+                        <li>
+          <a routerLink="/Admin/profile" routerLinkActive="active" [attr.title]="!isOpen ? 'Profil' : null">
+            <span class="material-icons">person</span><span class="label" *ngIf="isOpen">Profil</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- MANAGER -->
+      <ul *ngSwitchCase="'Manager'" class="sidebar-menu">
+        <li>
+          <a routerLink="/Manager/dashboard" routerLinkActive="active" [attr.title]="!isOpen ? 'Dashboard' : null">
+            <span class="material-icons">space_dashboard</span><span class="label" *ngIf="isOpen">Dashboard</span>
+          </a>
+        </li>
+        <!-- Chat Rooms -->
+
+        <li *ngFor="let room of chatRooms">
+          <a (click)="openChat(room)" [class.active]="router.isActive('/chat/' + room.teamId, true)" [attr.title]="!isOpen ? room.name : null" style="cursor: pointer;">
+            <span class="material-icons">chat</span><span class="label" *ngIf="isOpen">{{ room.name }}</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Manager/projects" routerLinkActive="active" [attr.title]="!isOpen ? 'Projets' : null">
+            <span class="material-icons">folder_open</span><span class="label" *ngIf="isOpen">Projets</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Manager/taches" routerLinkActive="active" [attr.title]="!isOpen ? 'Tâches' : null">
+            <span class="material-icons">task</span><span class="label" *ngIf="isOpen">Tâches</span>
+          </a>
+        </li>
+
+                <li>
+          <a routerLink="/Manager/Gant" routerLinkActive="active" [attr.title]="!isOpen ? 'Calendrier' : null">
+            <span class="material-icons">calendar_month</span><span class="label" *ngIf="isOpen">Gant</span>
+          </a>
+        </li>
+       
+        <li>
+          <a routerLink="/Manager/membres" routerLinkActive="active" [attr.title]="!isOpen ? 'Équipe' : null">
+            <span class="material-icons">group</span><span class="label" *ngIf="isOpen">Équipe</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Manager/addMembre" routerLinkActive="active" [attr.title]="!isOpen ? 'Gérer les membres' : null">
+            <span class="material-icons">manage_accounts</span><span class="label" *ngIf="isOpen">Gérer les membres</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Manager/Competence" routerLinkActive="active" [attr.title]="!isOpen ? 'Compétences' : null">
+            <span class="material-icons">school</span><span class="label" *ngIf="isOpen">Compétences</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Manager/profile" routerLinkActive="active" [attr.title]="!isOpen ? 'Profil' : null">
+            <span class="material-icons">person</span><span class="label" *ngIf="isOpen">Profil</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- MEMBRE -->
+      <ul *ngSwitchCase="'Membre'" class="sidebar-menu">
+        <!-- Chat Rooms -->
+      
+        <li *ngFor="let room of chatRooms">
+          <a (click)="openChat(room)" [class.active]="router.isActive('/chat/' + room.teamId, true)" [attr.title]="!isOpen ? room.name : null" style="cursor: pointer;">
+            <span class="material-icons">chat</span><span class="label" *ngIf="isOpen">{{ room.name }}</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/Member/mes-taches" routerLinkActive="active" [attr.title]="!isOpen ? 'Mes tâches' : null">
+            <span class="material-icons">task</span><span class="label" *ngIf="isOpen">Mes tâches</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Member/calendar" routerLinkActive="active" [attr.title]="!isOpen ? 'Calendrier' : null">
+            <span class="material-icons">calendar_month</span><span class="label" *ngIf="isOpen">Calendrier</span>
+          </a>
+        </li>
+                        <li>
+          <a routerLink="/Manager/Gant" routerLinkActive="active" [attr.title]="!isOpen ? 'Calendrier' : null">
+            <span class="material-icons">calendar_month</span><span class="label" *ngIf="isOpen">Gant</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/Member/profile" routerLinkActive="active" [attr.title]="!isOpen ? 'Profil' : null">
+            <span class="material-icons">person</span><span class="label" *ngIf="isOpen">Profil</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Fallback -->
+      <ul *ngSwitchDefault class="sidebar-menu">
+        <li class="muted"><span>Rôle inconnu</span></li>
+      </ul>
+
+    </ng-container>
+  </nav>
+
+  <!-- Déconnexion -->
+  <div class="logout-section">
+    <a (click)="logout()" [attr.title]="!isOpen ? 'Déconnexion' : null">
+      <span class="material-icons">logout</span><span class="label" *ngIf="isOpen">Déconnexion</span>
+    </a>
+  </div>
+  
+</aside>
+<app-chat-window 
+  *ngFor="let chat of openChats | keyvalue"
+  [conversation]="chat.value" 
+  [currentUser]="currentUser" 
+  [style.right.px]="20 + (openChats.size - 1) * 420"
+  (closeWindow)="closeChat(chat.key)">
+</app-chat-window>

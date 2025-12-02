@@ -1,0 +1,186 @@
+<!-- src/app/pages/tasks/tasks-manager.component.html -->
+<div class="page">
+ 
+   <h1 class="page-title">Gerer les Taches  </h1>
+    <p class="page-subtitle">Affecter des tâches aux projets</p>
+  <div class="bar">
+    <div class="left">
+      <label>Projet:</label>
+      <select [(ngModel)]="selectedProjectId" (change)="onSelectProject()">
+        <option [value]="undefined">— Choisir —</option>
+        <option *ngFor="let p of projects" [value]="asId(p.id)">{{ p.name }}</option>
+      </select>
+    </div>
+    <button class="primary" (click)="openCreate()">+ Nouvelle tâche</button>
+  </div>
+
+  <div *ngIf="error" class="alert">{{ error }}</div>
+  <div *ngIf="loading" class="muted">Chargement...</div>
+
+  <div *ngIf="!loading && tasks.length" class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Titre</th><th>Assignée à</th><th>Priorité</th><th>Échéance</th><th>Durée</th><th>Statut</th><th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of tasks">
+          <td>
+            <div>{{ t.title }}</div>
+            <div class="desc" *ngIf="t.description">{{ t.description }}</div>
+          </td>
+          <td>{{ displayUser(userById(asId(t.assignedUserId))) }}</td>
+          <td>{{ t.priority || '-' }}</td>
+          <td>{{ t.dueDate ? (t.dueDate | date:'yyyy-MM-dd') : '—' }}</td>
+          <td>{{ t.duration ? (t.duration + 'h') : '—' }}</td>
+          <td>{{ labelStatus(t.status) }}</td>
+          <td class="actions">
+            <div class="row-actions">
+              <button class="ai-btn" (click)="openAIRecommendations(t)" title="Recommandations IA">🤖 IA</button>
+              <button class="ghost" (click)="openEdit(t)">✏️ Modifier</button>
+              <button class="danger" (click)="remove(t)">🗑️</button>
+            </div>
+            <div class="row-status">
+              <button *ngFor="let opt of statusOptions"
+                      [class.active]="t.status === opt.value"
+                      (click)="setStatus(t, opt.value)">
+                {{ opt.label }}
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && !tasks.length" class="muted">Aucune tâche.</div>
+
+  <!-- Dialog CRUD léger -->
+  <div *ngIf="showDialog" class="dialog-overlay" (click)="showDialog=false">
+    <div class="dialog-content" (click)="$event.stopPropagation()">
+      <h3>{{ isEditing ? 'Modifier' : 'Nouvelle' }} tâche</h3>
+
+      <label>Titre *<input type="text" [(ngModel)]="form.title" placeholder="Ex: Créer API utilisateurs" /></label>
+      <label>Description<textarea [(ngModel)]="form.description" rows="3" placeholder="Détails de la tâche"></textarea></label>
+
+      <label>Priorité
+        <select [(ngModel)]="form.priority">
+          <option *ngFor="let opt of priorityOptions" [value]="opt.value">{{ opt.label }}</option>
+        </select>
+      </label>
+
+      <label>Assigner à
+        <select [(ngModel)]="form.assignedUserId">
+          <option [value]="''">— Non assigné —</option>
+          <option *ngFor="let u of availableMembers()" [value]="asId(u.id)">{{ displayUser(u) }}</option>
+        </select>
+      </label>
+
+      <label>Échéance<input type="date" [(ngModel)]="form.dueDate" /></label>
+      <label>Durée (heures)<input type="number" [(ngModel)]="form.duration" min="0" step="1" placeholder="Ex: 8" /></label>
+
+      <div class="dialog-actions">
+        <button class="ghost" (click)="showDialog=false">Annuler</button>
+        <button class="primary" (click)="save()">{{ isEditing ? 'Mettre à jour' : 'Créer' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Panneau IA moderne ====== -->
+  <div *ngIf="showAIPanel" class="ai-overlay" (click)="closeAIPanel()"></div>
+
+  <aside *ngIf="showAIPanel" class="ai-panel" (click)="$event.stopPropagation()">
+    <div class="ai-header">
+      <h3>🤖 Recommandations IA</h3>
+      <button class="close-btn" (click)="closeAIPanel()">✕</button>
+    </div>
+
+    <div class="ai-task-info" *ngIf="selectedTaskForAI">
+      <h4>Tâche à affecter</h4>
+      <p class="task-title">{{ selectedTaskForAI.title }}</p>
+      <p class="task-desc" *ngIf="selectedTaskForAI.description">{{ selectedTaskForAI.description }}</p>
+      <div class="task-meta">
+        <span class="badge">{{ selectedTaskForAI.priority }}</span>
+        <span *ngIf="selectedTaskForAI.duration">{{ selectedTaskForAI.duration }}h</span>
+        <span *ngIf="selectedTaskForAI.dueDate">📅 {{ selectedTaskForAI.dueDate | date:'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+
+    <div *ngIf="aiLoading" class="ai-loading">
+      <div class="spinner"></div>
+      <p>Analyse IA en cours...</p>
+      <p class="muted">Recherche des meilleurs membres</p>
+    </div>
+
+    <div *ngIf="aiError && !aiLoading" class="alert ai-error">
+      <strong>Erreur IA:</strong>
+      <p>{{ aiError }}</p>
+    </div>
+
+    <div *ngIf="!aiLoading && !aiError && aiRecommendations.length" class="ai-recommendations">
+      <div *ngFor="let rec of aiRecommendations; let i = index" class="ai-card" [class.top-match]="i===0">
+        <div *ngIf="i===0" class="top-badge">⭐ Meilleur match</div>
+
+        <div class="user-header">
+          <div class="user-avatar">{{ rec.full_name.charAt(0) }}</div>
+          <div class="user-info">
+            <h5>{{ rec.full_name }}</h5>
+            <p class="username">{{ '@' + rec.username }}</p>
+            <p class="email">{{ rec.email }}</p>
+          </div>
+        </div>
+
+        <div class="ai-score">
+          <label>Score IA</label>
+          <div class="progress-bar">
+            <div class="progress-fill"
+                 [style.width.%]="rec.score * 100"
+                 [class.high]="rec.score > 0.7"
+                 [class.medium]="rec.score >= 0.5 && rec.score <= 0.7"
+                 [class.low]="rec.score < 0.5">
+              <strong>{{ (rec.score * 100).toFixed(1) }}%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="competences" *ngIf="rec.matching_competences.length">
+          <label>Compétences correspondantes</label>
+          <div class="badge-list">
+            <span *ngFor="let c of rec.matching_competences" class="badge success">{{ c }}</span>
+          </div>
+        </div>
+
+        <div class="availability" [class.available]="rec.is_available" [class.busy]="!rec.is_available">
+          <span *ngIf="rec.is_available">✅</span>
+          <span *ngIf="!rec.is_available">⚠️</span>
+          {{ rec.availability_status }}
+        </div>
+
+        <div class="workload">
+          <label>Charge actuelle</label>
+          <div class="progress-bar small">
+            <div class="progress-fill"
+                 [style.width.%]="rec.workload_details.capacity_percentage"
+                 [class.success]="rec.workload_details.capacity_percentage < 60"
+                 [class.warning]="rec.workload_details.capacity_percentage >= 60 && rec.workload_details.capacity_percentage < 85"
+                 [class.danger]="rec.workload_details.capacity_percentage >= 85">
+              {{ rec.workload_details.capacity_percentage.toFixed(0) }}%
+            </div>
+          </div>
+          <p class="workload-details">
+            {{ rec.workload_details.total_hours_committed }}h / {{ rec.workload_details.available_hours }}h
+            · {{ rec.workload_details.active_tasks_count }} tâches
+          </p>
+        </div>
+
+
+      </div>
+    </div>
+
+    <div *ngIf="!aiLoading && !aiError && !aiRecommendations.length" class="no-results">
+      <p>🤖 Aucune recommandation disponible</p>
+      <p class="muted">Essayez l'affectation manuelle</p>
+    </div>
+  </aside>
+</div>

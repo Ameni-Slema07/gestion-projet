@@ -1,0 +1,107 @@
+<div class="dashboard-container">
+  <!-- Sidebar Manager -->
+
+
+
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+    
+
+      <!-- Widgets -->
+     <div class="widgets">
+  <div class="widget">
+    <h3><span class="icon">📁</span> Projets en cours</h3>
+    <p class="number">{{ projectsCount }}</p>
+    <p class="description">Total des projets actifs ce mois-ci</p>
+    <span class="badge">Actif</span>
+  </div>
+
+  <div class="widget">
+    <h3><span class="icon">⏰</span> Tâches en retard</h3>
+    <p class="number">{{ overdueTasks }}</p>
+    <p class="description">Tâches non terminées à temps</p>
+    <span class="badge">Urgent</span>
+  </div>
+
+  <div class="widget">
+    <h3><span class="icon">👥</span> Membres de l’équipe</h3>
+    <p class="number">{{ teamMembers }}</p>
+    <p class="description">Membres actifs cette semaine</p>
+    <span class="badge">Stable</span>
+  </div>
+
+  <div class="widget">
+    <h3><span class="icon">⚡</span> Alertes IA</h3>
+    <p class="number">{{ aiAlerts }}</p>
+    <p class="description">Notifications générées par l’IA</p>
+    <span class="badge">Nouveau</span>
+  </div>
+</div>
+
+      <!-- Graphiques -->
+      <div class="charts">
+        <div class="chart-card">
+          <h3>Répartition des tâches</h3>
+          <canvas baseChart [data]="tasksChartData" [type]="tasksChartType"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Progression des projets (Bar)</h3>
+          <canvas baseChart [data]="projectsProgressData" [type]="projectsProgressType"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Progression des projets (Linéaire)</h3>
+          <canvas baseChart [data]="projectsLineData" [type]="projectsLineType"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Membres par projet</h3>
+          <canvas baseChart [data]="membersChartData" [type]="membersChartType"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Compétences des membres</h3>
+          <canvas baseChart [data]="membersSkillsData" [type]="membersSkillsType"></canvas>
+        </div>
+      </div>
+
+      <!-- Tableau projets récents -->
+      <div class="project-table">
+        <h3>Projets récents</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Statut</th>
+              <th>Échéance</th>
+              <th>Nombre de membres</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let project of recentProjects">
+              <td>{{ project.name }}</td>
+              <td>{{ project.status }}</td>
+              <td>{{ project.deadline }}</td>
+              <td>{{ project.teamMembers }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+       <button class="btn btn-primary" routerLink="/gantt-manager">
+      Voir Gantt
+    </button>
+    </main>
+  </div>
+
+
+
+    <!-- Modale Projets à attention -->
+  <div class="modal" [class.show]="openModal" [style.display]="openModal ? 'block' : 'none'">
+    <div class="modal-content">
+      <span class="close" (click)="closeAttentionModal()">&times;</span>
+    
+    </div>
+  </div>
+  <!-- Bulle de discussion uniquement pour manager -->
+<app-chat-menu></app-chat-menu>
+
+

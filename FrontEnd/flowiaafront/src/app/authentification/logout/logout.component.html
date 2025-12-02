@@ -1,0 +1,13 @@
+<div class="logout-container">
+  <mat-icon class="logout-icon">logout</mat-icon>
+  <h2>Vous êtes sur le point de vous déconnecter</h2>
+  <p>Voulez-vous vraiment quitter votre session ?</p>
+
+  <div class="logout-actions">
+    <button mat-stroked-button color="warn" (click)="confirmLogout()">Se déconnecter</button>
+    <button mat-stroked-button color="primary" (click)="cancelLogout()">Annuler</button>
+  </div>
+
+</div>
+<app-footer></app-footer> <!-- ✅ Footer -->
+

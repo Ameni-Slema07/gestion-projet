@@ -1,0 +1,154 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar [class.closed]="!isSidebarOpen"></app-sidebar>
+
+  <!-- Wrapper contenu -->
+
+
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+
+      <!-- Ligne supérieure: cards + doughnut chart -->
+<div class="cards-charts-row">
+  <div class="cards-container">
+          <div class="card-summary card-projects">
+            <span class="material-icons">folder</span>
+            <div>
+              <h4>12</h4>
+              <p>Projects</p>
+            </div>
+          </div>
+          <div class="card-summary card-tasks">
+            <span class="material-icons">task</span>
+            <div>
+              <h4>19</h4>
+              <p>Tasks</p>
+            </div>
+          </div>
+          <div class="card-summary card-users">
+            <span class="material-icons">group</span>
+            <div>
+              <h4>3</h4>
+              <p>Users</p>
+            </div>
+          </div>
+          <div class="card-summary card-overdue">
+            <span class="material-icons">error</span>
+            <div>
+              <h4>5</h4>
+              <p>Overdue</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doughnut Chart -->
+  <div class="stats-card">
+    <h6>📊 Project Statistics</h6>
+    <canvas #projectStatsChart></canvas>
+  </div>
+</div>
+
+      <!-- Grille des autres charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h5>📊 Projects per Month</h5>
+          <canvas #projectsChart></canvas>
+        </div>
+        <div class="chart-card">
+          <h5>📈 Task Evolution</h5>
+          <canvas #tasksChart></canvas>
+        </div>
+        <div class="chart-card">
+          <h5>🧑‍💻 User Growth</h5>
+          <canvas #usersChart></canvas>
+        </div>
+      </div>
+
+      <!-- Tableau Overview -->
+      <div class="tables-overview">
+        <div class="card shadow-sm">
+          <h6>Projects Overview</h6>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Status</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Website Redesign</td>
+                  <td><span class="status-pill pill-green">In Progress</span></td>
+                  <td>
+                    <div class="progress">
+                      <div class="progress-bar bg-primary" style="width: 80%"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Mobile App</td>
+                  <td><span class="status-pill pill-gray">Completed</span></td>
+                  <td>
+                    <div class="progress">
+                      <div class="progress-bar bg-success" style="width: 100%"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Marketing Campaign</td>
+                  <td><span class="status-pill pill-yellow">On Hold</span></td>
+                  <td>
+                    <div class="progress">
+                      <div class="progress-bar bg-warning" style="width: 50%"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <h6>Tasks Overview</h6>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Status</th>
+                  <th>Due Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Design Mockups</td>
+                  <td>Completed</td>
+                  <td>Apr 20, 2024</td>
+                </tr>
+                <tr>
+                  <td>Content Creation</td>
+                  <td>In Progress</td>
+                  <td>May 10, 2024</td>
+                </tr>
+                <tr>
+                  <td>User Testing</td>
+                  <td>Not Started</td>
+                  <td>May 18, 2024</td>
+                </tr>
+                <tr>
+                  <td>Documentation</td>
+                  <td class="text-danger font-weight-bold">Overdue</td>
+                  <td>Apr 23, 2024</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+

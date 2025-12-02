@@ -1,0 +1,128 @@
+<div class="profile-page">
+  <div class="profile-content-wrapper">
+    <div class="profile-container">
+
+      <!-- Bandeau message inline (optionnel) -->
+      <div *ngIf="banner" class="banner" [class.ok]="banner.type==='success'" [class.err]="banner.type==='error'">
+        {{ banner.text }}
+      </div>
+
+      <div class="profile-header">
+        <div class="profile-logo">👤</div>
+        <h2>Mon Profil</h2>
+        <p>Gérez vos informations personnelles en toute simplicité.</p>
+      </div>
+
+      <div class="profile-details-grid" *ngIf="principal">
+        <!-- Nom d’utilisateur -->
+        <div class="detail-card">
+          <div class="card-label">Nom d’utilisateur</div>
+          <div class="card-value truncate" [title]="principal.userName">{{ principal.userName }}</div>
+        </div>
+
+        <!-- Prénom -->
+        <div class="detail-card">
+          <div class="card-label">Prénom</div>
+          <div class="card-value truncate" [title]="principal.firsName">{{ principal.firsName }}</div>
+        </div>
+
+        <!-- Nom -->
+        <div class="detail-card">
+          <div class="card-label">Nom</div>
+          <div class="card-value truncate" [title]="principal.lastName">{{ principal.lastName }}</div>
+        </div>
+
+        <!-- Email -->
+        <div class="detail-card">
+          <div class="card-label">Email</div>
+          <div class="card-value truncate" [title]="principal.email">{{ principal.email }}</div>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="detail-card">
+          <div class="card-label">Téléphone</div>
+          <div class="card-value truncate" [title]="principal.phoneNumber">{{ principal.phoneNumber }}</div>
+        </div>
+
+        <!-- Rôle -->
+        <div class="detail-card">
+          <div class="card-label">Rôle</div>
+          <div class="card-value truncate" [title]="principal.role">{{ principal.role }}</div>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button class="login-btn violet" (click)="openEditProfile()">
+          <span>✏️</span> Modifier le profil
+        </button>
+        <button class="login-btn" (click)="openUpdatePassword()">
+          <span>🔑</span> Changer le mot de passe
+        </button>
+      </div>
+
+      <!-- Dialog Modifier Profil -->
+      <p-dialog [(visible)]="editProfileDialog" [style]="{width: '480px'}" [modal]="true">
+        <ng-template pTemplate="header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span>✏️</span> Modifier le profil
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" pInputText [(ngModel)]="editProfileRequest.firstName" [placeholder]="principal.firsName" />
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" pInputText [(ngModel)]="editProfileRequest.lastName" [placeholder]="principal.lastName" />
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <p-inputMask mask="(+216) 99-999-999"
+                         [(ngModel)]="editProfileRequest.phoneNumber"
+                         [placeholder]="principal.phoneNumber"></p-inputMask>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" pInputText [(ngModel)]="editProfileRequest.emailAddress" [placeholder]="principal.email" />
+          </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <button pButton label="Annuler" class="p-button-outlined" (click)="closeEditProfile()"></button>
+          <button pButton label="Enregistrer" class="p-button-raised"
+                  (click)="editProfile()"
+                  [disabled]="!isEditProfileFormValid() || submitted"
+                  [loading]="submitted"></button>
+        </ng-template>
+      </p-dialog>
+
+      <!-- Dialog Mot de passe -->
+      <p-dialog [(visible)]="updatePasswordDialog" [style]="{width: '480px'}" [modal]="true">
+        <ng-template pTemplate="header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span>🔒</span> Sécurité renforcée
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <div class="form-group">
+            <label>Nouveau mot de passe</label>
+            <input type="password" pInputText [(ngModel)]="updatePasswordRequest.newPassword" placeholder="8+ caractères, chiffres et symboles" />
+          </div>
+          <div class="form-group">
+            <label>Confirmer</label>
+            <input type="password" pInputText [(ngModel)]="updatePasswordRequest.confirmation" placeholder="Répétez le mot de passe" />
+          </div>
+          <small *ngIf="passwordMismatch" class="help-warn">Les mots de passe ne correspondent pas.</small>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <button pButton label="Annuler" class="p-button-outlined" (click)="closeUpdatePassword()"></button>
+          <button pButton label="Mettre à jour" class="p-button-raised"
+                  (click)="updatePassword()"
+                  [disabled]="!isUpdatePasswordFormValid() || submitted"
+                  [loading]="submitted"></button>
+        </ng-template>
+      </p-dialog>
+
+    </div>
+  </div>
+</div>

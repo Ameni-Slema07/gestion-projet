@@ -1,0 +1,172 @@
+/* Page */
+.page {
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding: 20px;
+  box-sizing: border-box;
+  color: #212529;
+  font-family: 'Inter', ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial;
+}
+
+/* Toolbar */
+.toolbar {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(28, 28, 40, 0.08);
+}
+
+/* Form inputs */
+.form-select,
+.form-control {
+  border: 1px solid #dee2e6;
+  background: #f8f9fa;
+  border-radius: 12px;
+  color: #212529;
+  padding: 12px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-select:focus,
+.form-control:focus {
+  outline: 0;
+  border-color: #6c5ce7;
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15);
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 600;
+  transition: transform 0.12s, filter 0.2s, background 0.2s, color 0.2s;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: #fff;
+  border: 1px solid #5a4dd2;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+.btn-ghost {
+  background: #fff;
+  color: #4a54a2;
+  border: 1px solid #ced4da;
+}
+.btn-ghost:hover {
+  background: #e9ecef;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #ff4d6d, #ff8c9e);
+  color: #fff;
+  border: 1px solid #e63946;
+}
+.btn-danger:hover {
+  filter: brightness(1.1);
+}
+
+/* Table */
+.table {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(28, 28, 40, 0.08);
+}
+.table th {
+  font-weight: 600;
+  color: #343a40;
+  background-color: #f8f9fa;
+}
+.table td {
+  vertical-align: middle;
+}
+.table-sm th,
+.table-sm td {
+  padding: 8px 12px;
+}
+
+/* Teams block */
+.teams-block summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #6c5ce7;
+  padding: 10px 0;
+}
+.teams-block table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.member-table-container {
+  max-height: 200px; /* 5 lignes x ~40px (hauteur approx. avec padding) */
+  overflow-y: auto;
+}
+.empty {
+  color: #6c757d;
+  font-style: italic;
+  padding: 10px 0;
+}
+
+/* Team create and member add */
+.team-create,
+.member-add {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+/* Ajustement pour la nouvelle colonne */
+.table td:first-child {
+  min-width: 150px; /* Largeur minimale pour la colonne Actions/Gestion */
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .row {
+    flex-direction: column;
+  }
+  .team-create,
+  .member-add {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn {
+    width: 100%;
+  }
+  .table-responsive {
+    overflow-x: auto;
+  }
+  .toolbar .card-body {
+    padding: 16px;
+  }
+  .member-table-container {
+    max-height: 150px; /* Réduction pour mobile */
+  }
+  .table td:first-child {
+    min-width: 120px; /* Réduction pour mobile */
+  }
+}
+.header-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6e3cff 0%, #c41d7f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 8px 0;
+}
+
+.page-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  margin: 0;
+}

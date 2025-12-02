@@ -1,0 +1,119 @@
+    <div class="header-section"><h1 class="page-title">Gant</h1>
+    <p class="page-subtitle">planifier votre projet</p></div>
+<div class="wrap" *ngIf="!loading">
+
+  <!-- Légende + contrôles -->
+  <div class="legend-row">
+    <div class="legend">
+      <span><i class="b b-todo"></i> À faire</span>
+      <span><i class="b b-ip"></i> En cours</span>
+      <span><i class="b b-done"></i> Terminé</span>
+      <span><i class="b b-block"></i> Bloqué</span>
+    </div>
+
+    <div class="controls">
+      <label>Échelle</label>
+      <button [class.active]="scale==='day'" (click)="setScale('day')">Jours</button>
+      <button [class.active]="scale==='week'" (click)="setScale('week')">Semaines</button>
+      <button [class.active]="scale==='month'" (click)="setScale('month')">Mois</button>
+
+      <span class="sep"></span>
+      <label>Jours/page</label>
+      <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+        <option [ngValue]="14">14</option>
+        <option [ngValue]="21">21</option>
+        <option [ngValue]="28">28</option>
+        <option [ngValue]="35">35</option>
+      </select>
+
+      <span class="sep"></span>
+      <button (click)="firstPage()">«</button>
+      <button (click)="prevPage()">‹</button>
+      <span>{{ pageIndex }} / {{ pagesCount }}</span>
+      <button (click)="nextPage()">›</button>
+      <button (click)="lastPage()">»</button>
+
+      <span class="sep"></span>
+      <select [(ngModel)]="selectedProjectId">
+        <option value="ALL">Tous les projets</option>
+        <option *ngFor="let p of projects; trackBy: byId" [value]="p.id">{{ p.name }}</option>
+      </select>
+      <input type="text" placeholder="Recherche projet" [(ngModel)]="q">
+    </div>
+  </div>
+
+  <!-- En-têtes -->
+  <div class="header-grid">
+    <div class="left-col">Tâches</div>
+    <div class="right-col">
+      <div class="months" [style.gridTemplateColumns]="'repeat(' + pageDays.length + ', ' + dayPx + 'px)'">
+        <div class="month" *ngFor="let m of months; trackBy: byId" [style.gridColumn]="'span ' + m.span">{{ m.label }}</div>
+      </div>
+      <div class="weeks" [style.gridTemplateColumns]="'repeat(' + pageDays.length + ', ' + dayPx + 'px)'">
+        <div class="week" *ngFor="let w of weeks; trackBy: byId" [style.gridColumn]="'span ' + w.span">{{ w.label }}</div>
+      </div>
+      <div class="days" [style.gridTemplateColumns]="'repeat(' + pageDays.length + ', ' + dayPx + 'px)'">
+        <div class="day" *ngFor="let d of pageDays; trackBy: byId">{{ d | date:'d' }}</div>
+      </div>
+    </div>
+  </div>
+<hr>
+
+
+  <!-- Sections projet -->
+  <div class="sections">
+    <div class="section" *ngFor="let p of projects; trackBy: byId" [class.hidden]="projectHidden(p)">
+      <!-- Liste gauche -->
+      <div class="list">
+        <div class="project-title">{{ p.name }}</div>
+
+        <div class="task-row" *ngFor="let t of (tasksByProject.get(''+p.id) || []); let i = index; trackBy: byId">
+          <div class="c-idx">{{ i + 1 }}</div>
+          <div class="c-title" [title]="t.title || ''">{{ t.title }}</div>
+          <div class="c-date">{{ t.start | date:'dd/MM' }}</div>
+          <div class="c-date">{{ t.end   | date:'dd/MM' }}</div>
+          <div class="c-prog">{{ t.progress }}%</div>
+        </div>
+      </div>
+
+      <!-- Gantt droit -->
+      <div class="grid" [style.height.px]="laneH(''+p.id)" (mousemove)="moveTip($event)" (mouseleave)="hideTip()">
+        
+        <!-- repères -->
+        <ng-container *ngFor="let d of pageDays; let idx = index; trackBy: byId">
+          <div class="week-line" *ngIf="d.getDay()===1" [style.left.px]="idx * dayPx"></div>
+          <div class="weekend" *ngIf="d.getDay()===0 || d.getDay()===6"
+               [style.left.px]="idx * dayPx" [style.width.px]="dayPx"></div>
+        </ng-container>
+
+        <div *ngIf="todayLeft()!==null" class="today" [style.left.px]="todayLeft()"></div>
+
+        <div class="grid-cols" [style.gridTemplateColumns]="'repeat(' + pageDays.length + ', ' + dayPx + 'px)'"></div>
+
+        <!-- Barres -->
+        <ng-container *ngFor="let t of (tasksByProject.get(''+p.id) || []); let i = index; trackBy: byId">
+          <div class="bar"
+               *ngIf="barVisible(t)"
+               [ngClass]="classForStatus(t)"
+               [style.left.px]="barLeftPx(t)"
+               [style.width.px]="barWidthPx(t)"
+               [style.top.px]="8 + i * rowH"
+               (mouseenter)="showTip($event, t)">
+            <div class="fill" [style.width.%]="t.progress"></div>
+            <span class="label">{{ t.title }}</span>
+          </div>
+        </ng-container>
+
+        <!-- Tooltip -->
+        <div class="tooltip" *ngIf="tipShow && tip" [style.left.px]="tipX" [style.top.px]="tipY">
+          <div class="t1">{{ tip.title }}</div>
+          <div class="t2">{{ tip.start | date:'dd/MM/yyyy' }} → {{ tip.end | date:'dd/MM/yyyy' }}</div>
+          <div class="t3">Durée: {{ tip.durationH || 0 }} h • Progression: {{ tip.progress }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading">Chargement…</div>
+<div *ngIf="error" class="error">{{ error }}</div>

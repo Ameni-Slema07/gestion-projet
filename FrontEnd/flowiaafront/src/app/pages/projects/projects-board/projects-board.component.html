@@ -1,0 +1,222 @@
+<div class="page">
+  <div class="header-section">
+    <h1 class="page-title">Gerer les projets</h1>
+    <p class="page-subtitle">Consultez tous vos projets,et les gerer</p>
+  </div>
+
+  <header class="toolbar">
+    <div class="search">
+      <input type="text" placeholder="Rechercher un projet..." [(ngModel)]="searchQuery" />
+    </div>
+
+    <select class="status-filter" [(ngModel)]="selectedStatus">
+      <option [ngValue]="''">Tous les statuts</option>
+      <option *ngFor="let s of statuses" [ngValue]="s">{{ labelOf(s) }}</option>
+    </select>
+
+    <button class="btn primary" (click)="createProject()">
+      <span class="i">＋</span> Nouveau projet
+    </button>
+  </header>
+
+  <section class="grid">
+    <article class="card" *ngFor="let project of filteredProjects()">
+      <div class="card-header">
+        <h3>{{ project.name }}</h3>
+        <span [class]="getCssClass(project.status)">{{ labelOf(project.status) }}</span>
+      </div>
+
+      <p class="desc">{{ project.description }}</p>
+
+      <div class="meta">
+        <span class="date">Limite: {{ project.deadline | date:'yyyy-MM-dd' }}</span>
+        <span class="progress">Progression: 50%</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" (click)="editProject(project)">Modifier</button>
+        <button class="btn danger" (click)="deleteProject(project)">Supprimer</button>
+        <button class="btn ghost" (click)="estimateProject(project)">Estimation IA</button>
+      </div>
+
+
+    </article>
+  </section>
+</div>
+
+<!-- ===== Popup Ajout/Modification — Bootstrap selects/date + skin ===== -->
+<p-dialog
+  [(visible)]="showDialog"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [blockScroll]="true"
+  [breakpoints]="{'960px':'92vw','640px':'96vw'}"
+  [style]="{ width:'820px' }"
+  [contentStyle]="{ maxHeight:'74vh', overflow:'auto' }"
+  [styleClass]="'dialog-shell hard-bg dialog-colored'"
+  [header]="isEditing ? 'Modifier un projet' : 'Nouveau projet'">
+
+  <div class="form">
+    <div class="field">
+      <label>Nom</label>
+      <input type="text" class="form-control" [(ngModel)]="form.name" placeholder="Nom du projet">
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea rows="4" class="form-control" [(ngModel)]="form.description" placeholder="Description"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Statut</label>
+        <select class="form-select" [(ngModel)]="form.status">
+          <option *ngFor="let s of statusOptions" [ngValue]="s.value">{{ s.label }}</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Date limite</label>
+        <input
+          type="date"
+          class="form-control"
+          [ngModel]="deadlineInput"
+          (ngModelChange)="onDeadlineInput($event)">
+      </div>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton type="button" label="Annuler" class="p-button-text" (click)="showDialog=false"></button>
+    <button pButton type="button" [label]="isEditing ? 'Mettre à jour' : 'Créer'" (click)="save()"></button>
+  </ng-template>
+</p-dialog>
+
+<!-- ===== Popup Estimation IA (inchangé visuellement) ===== -->
+<p-dialog
+  [(visible)]="showAiDialog"
+  [modal]="true"
+  [draggable]="false"
+  [styleClass]="'dialog-shell dialog-fixed dialog-analytics hard-bg dialog-colored'"
+  [style]="{ width: '1024px' }"
+  [contentStyle]="{ height: '72vh', overflow: 'auto' }"
+  (onShow)="onAiDialogShown()"
+  [header]="'Estimation IA — ' + (aiTargetProject?.name || '')">
+
+  <div id="ai-dashboard-content" class="ai-wrap">
+    <div *ngIf="aiLoading" class="ai-loading">Analyse en cours…</div>
+    <div *ngIf="aiError" class="ai-error">Erreur: {{ aiError }}</div>
+
+    <ng-container *ngIf="!aiLoading && !aiError && aiData">
+      <div class="kpi-grid">
+        <div class="kpi card k1">
+          <div class="kpi-title">Durée estimée</div>
+          <div class="kpi-value">{{ aiData.duration_estimation.estimated_duration_days }} j</div>
+          <div class="kpi-sub">
+            Min {{ aiData.duration_estimation.min_duration_days }}
+            / Max {{ aiData.duration_estimation.max_duration_days }}
+          </div>
+        </div>
+        <div class="kpi card k2">
+          <div class="kpi-title">Fin estimée</div>
+          <div class="kpi-value">{{ aiData.duration_estimation.estimated_end_date }}</div>
+          <div class="kpi-sub">
+            Confiance {{ (aiData.duration_estimation.confidence_score*100) | number:'1.0-0' }}%
+          </div>
+        </div>
+        <div class="kpi card k3">
+          <div class="kpi-title">Complexité</div>
+          <div class="kpi-value">{{ aiData.complexity_analysis.complexity_level }}</div>
+          <div class="kpi-sub">
+            Score {{ aiData.complexity_analysis.complexity_score | number:'1.0-0' }}/100
+          </div>
+        </div>
+        <div class="kpi card"
+             [ngClass]="{
+               'k-ok': aiData.deadline_alert.alert_level === 'REASONABLE',
+               'k-warn': aiData.deadline_alert.alert_level === 'WARNING',
+               'k-crit': aiData.deadline_alert.alert_level === 'CRITICAL',
+               'k-over': aiData.deadline_alert.alert_level === 'OVERESTIMATED'
+             }">
+          <div class="kpi-title">Alerte</div>
+          <div class="kpi-value">{{ aiData.deadline_alert.alert_level }}</div>
+          <div class="kpi-sub">
+            {{ aiData.deadline_alert.deviation_percentage | number:'1.0-0' }}% écart
+          </div>
+        </div>
+      </div>
+
+      <div class="panel two-col">
+        <div class="panel-section">
+          <div class="panel-title">Planifié vs estimé</div>
+          <canvas #cDuration width="420" height="220"></canvas>
+        </div>
+        <div class="panel-section">
+          <div class="panel-title">Complexité (score)</div>
+          <canvas #cComplexity width="420" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Top fonctionnalités (jours)</div>
+        <canvas #cFeatures width="840" height="280"></canvas>
+      </div>
+
+      <div class="panel two-col">
+        <div>
+          <div class="panel-title">Technologies</div>
+          <div class="chips">
+            <span class="chip tech" *ngFor="let t of aiData.complexity_analysis.technologies">{{ t }}</span>
+          </div>
+        </div>
+        <div>
+          <div class="panel-title">Intégrations</div>
+          <div class="chips">
+            <span class="chip integ" *ngFor="let i of aiData.complexity_analysis.integrations">{{ i }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" *ngIf="aiData.deadline_alert?.recommendations?.length">
+        <div class="panel-title">Recommandations</div>
+        <ul class="reco">
+          <li *ngFor="let r of aiData.deadline_alert.recommendations">{{ r }}</li>
+        </ul>
+      </div>
+
+      <div class="panel" *ngIf="aiData.similar_projects?.length">
+        <div class="panel-title">Projets similaires</div>
+        <table class="similar">
+          <thead>
+            <tr><th>Projet</th><th>Sim.</th><th>Planifié</th><th>Réel</th><th>Écart</th><th>Team</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let sp of aiData.similar_projects">
+              <td>{{ sp.project_name }}</td>
+              <td>{{ (sp.similarity_score*100) | number:'1.0-0' }}%</td>
+              <td>{{ sp.planned_duration_days }} j</td>
+              <td>{{ sp.actual_duration_days }} j</td>
+              <td>{{ sp.deviation_percentage | number:'1.0-0' }}%</td>
+              <td>{{ sp.team_size }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Résumé</div>
+        <p class="summary">{{ aiData.summary }}</p>
+      </div>
+    </ng-container>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton type="button" class="p-button-text" label="Fermer" (click)="showAiDialog=false"></button>
+    <button pButton type="button" label="Télécharger PDF"
+            (click)="downloadAiPdf()"
+            [disabled]="aiLoading || !!aiError || !aiData"></button>
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,179 @@
+/* ====== Global Styles ====== */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #6a11cb 0%, #a044ff 100%);
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #f1f1f1;
+}
+
+/* ====== Container ====== */
+.login-container {
+  background: rgba(255, 255, 255, 0.12); /* Blanc avec transparence */
+  padding: 50px 40px;
+  border-radius: 20px;
+  width: 420px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+
+  /* Effet verre dépoli */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Logo ====== */
+.login-logo {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7b2ff7, #f107a3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 22px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 6px 14px rgba(123, 47, 247, 0.3);
+}
+
+/* ====== Header ====== */
+.login-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.login-header p {
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 25px;
+}
+
+/* ====== Form ====== */
+.form-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Placeholder en blanc */
+.form-group input::placeholder {
+  color: #ffffff;
+  opacity: 1; /* Assure que la couleur est bien appliquée */
+}
+
+.form-group input:focus {
+  border-color: #7b2ff7;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 8px rgba(123, 47, 247, 0.25);
+}
+
+/* ====== Options ====== */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  font-size: 13px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e0d8d8;
+}
+
+.forgot-password {
+  color: #7b2ff7;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+  color: #ada7ab;
+}
+
+/* ====== Button ====== */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, #6a11cb 0%, #ff0084 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(123, 47, 247, 0.35);
+}
+
+/* ====== Signup Text ====== */
+.signup-text {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: #d0cece;
+}
+
+.signup-text a {
+  color: #7b2ff7;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+
+/* --- Page --- */
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:  linear-gradient(135deg, #6a11cb 0%, #ff0084 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

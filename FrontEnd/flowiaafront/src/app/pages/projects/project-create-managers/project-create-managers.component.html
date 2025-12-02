@@ -1,0 +1,65 @@
+<!-- project-create-managers.component.html -->
+<section class="page">
+  <div class="toolbar card">
+    <div class="card-body">
+      <h2>Créer un projet</h2>
+      <p class="muted">Affectation limitée aux managers.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+        <div class="grid-2">
+          <div>
+            <label>Nom du projet</label>
+            <input class="form-control" type="text"
+                   formControlName="name"
+                   [class.is-invalid]="isInvalid('name')"
+                   placeholder="Ex. Migration v2">
+            <div class="error-text" *ngIf="msgFor('name') as m">⚠️ {{ m }}</div>
+          </div>
+
+          <div>
+            <label>Échéance</label>
+            <input class="form-control" type="date" formControlName="deadline">
+          </div>
+        </div>
+
+        <div>
+          <label>Description</label>
+          <textarea class="form-control" rows="3"
+                    formControlName="description"
+                    placeholder="Optionnel"></textarea>
+        </div>
+
+        <div class="member-add">
+          <div class="w-100">
+            <label>Rechercher un manager</label>
+            <input class="form-control" type="text"
+                   [value]="q()"
+                   (input)="q.set($any($event.target).value)"
+                   placeholder="Nom, email...">
+          </div>
+          <div class="w-100">
+            <label>Sélection</label>
+            <select class="form-select"
+                    formControlName="managerId"
+                    [class.is-invalid]="isInvalid('managerId')">
+              <option value="" disabled>— choisir —</option>
+              <option *ngFor="let u of filtered()" [value]="u.id">
+                {{ u.firsName || u.userName }} {{ u.lastName }} — {{ u.email }}
+              </option>
+            </select>
+            <div class="error-text" *ngIf="msgFor('managerId') as m">⚠️ Le manager est obligatoire</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" [disabled]="loading()">Créer</button>
+          <button class="btn btn-ghost" type="button" (click)="cancel()" [disabled]="loading()">Annuler</button>
+        </div>
+
+        <p *ngIf="msg()" class="feedback" [class.ok]="msg()?.type==='success'" [class.ko]='msg()?.type==="error"'>
+          <span *ngIf="msg()?.type==='error'">⚠️</span> {{ msg()?.text }}
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
